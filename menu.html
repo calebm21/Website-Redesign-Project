@@ -3,14 +3,111 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore the menu at Your Restaurant.">
-    <title>Menu | Your Restaurant</title>
+    <meta name="description" content="Explore the menu at Island Style Cafe in Santee, California.">
+    <title>Menu | Island Style Cafe</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+      .menu-page .page-content {
+        width: min(100% - 2rem, 76rem);
+      }
+
+      .menu-page .intro {
+        padding-bottom: 2rem;
+      }
+
+      .menu-page .menu-section {
+        max-width: none;
+      }
+
+      .menu-notes {
+        margin-bottom: 1.5rem;
+        color: #5d5a53;
+        line-height: 1.6;
+      }
+
+      .menu-table-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--color-border);
+        background: #fffefa;
+      }
+
+      .menu-table {
+        width: 100%;
+        min-width: 48rem;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      .menu-table caption {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .menu-table th,
+      .menu-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--color-border);
+        vertical-align: top;
+      }
+
+      .menu-table thead th {
+        color: #fff;
+        background: var(--color-accent-dark);
+      }
+
+      .menu-table thead th:last-child,
+      .menu-table td:last-child {
+        width: 8rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .menu-table td:first-child {
+        width: 25%;
+        font-weight: 700;
+      }
+
+      .menu-table td:nth-child(2) {
+        color: #5d5a53;
+      }
+
+      .menu-table .menu-category th {
+        padding-top: 1.1rem;
+        color: var(--color-accent-dark);
+        background: #f1e8df;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.1rem;
+        text-align: left;
+      }
+
+      .menu-disclaimer {
+        margin: 1.5rem 0 0;
+        color: #5d5a53;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 640px) {
+        .menu-table {
+          min-width: 42rem;
+        }
+
+        .menu-table th,
+        .menu-table td {
+          padding: 0.7rem;
+        }
+      }
+    </style>
   </head>
-  <body>
+  <body class="menu-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      <a class="site-name" href="index.html">Your Restaurant</a>
+      <a class="site-name" href="index.html">Island Style Cafe</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
         <a href="home.html">Home</a>
@@ -21,13 +118,130 @@
     </header>
     <main id="main-content" class="page-content">
       <section class="intro">
-        <p class="eyebrow">Enter text here</p>
-        <h1>Enter text here</h1>
-        <p>Enter text here</p>
+        <p class="eyebrow">Island Style Cafe</p>
+        <h1>Our Menu</h1>
+        <p>Island-style favorites, plates, salads, and more.</p>
       </section>
-      <section class="content-section">
-        <h2>Enter text here</h2>
-        <p>Enter text here</p>
+      <section class="content-section menu-section" aria-label="Restaurant menu">
+        <p class="menu-notes">
+          <strong>Island Style Plate Lunch:</strong> Choose one: steamed rice, pork fried rice, or potatoes; and one: macaroni salad or green salad. Substitute brown rice or mac salad for rice or potatoes, or stir-fry vegetables for salad, for $1.95. Double white rice or double green salad has no extra charge; other substitutions may cost extra. Choose a single entree or add $2.75/$3.50 for a mix plate.
+        </p>
+        <p class="menu-notes">
+          <strong>Island Crepes:</strong> Served with custard and whipped cream. Add chocolate chips, bananas, Nutella, strawberries, pineapple, or coconut syrup for $1.95.
+          <strong>Burgers and sandwiches:</strong> Served with seasoned fries or green salad.
+          <strong>Seafood specials:</strong> Served with steamed rice or potatoes and green salad.
+        </p>
+        <p class="menu-notes">
+          <strong>Salad dressings:</strong> Mango, papaya, Caesar, ranch, or balsamic. Add avocado for $2.95.
+          <strong>Island favorites:</strong> Substitute fried rice for rice or mac salad for greens for $1.95.
+        </p>
+        <div class="menu-table-scroll" role="region" aria-label="Menu items, ingredients, and prices" tabindex="0">
+          <table class="menu-table">
+            <caption>Island Style Cafe menu items, ingredients, and prices</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Ingredients</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Island Style Plate Lunch</th></tr>
+              <tr><td>All Kalbi</td><td>Grilled Korean ribs.</td><td>$23.95</td></tr>
+              <tr><td>Kalbi Grilled Mix</td><td>Grilled kalbi rib, Island BBQ chicken, and teriyaki beef.</td><td>$18.95</td></tr>
+              <tr><td>Kalbi Korean Mix</td><td>Kalbi rib and Korean chicken; choose regular or spicy.</td><td>$17.50</td></tr>
+              <tr><td>Kalbi Katsu Mix</td><td>Kalbi rib and panko-breaded chicken breast.</td><td>$17.50</td></tr>
+              <tr><td>Kalbi Seafood Mix</td><td>Kalbi ribs and grilled garlic basil shrimp.</td><td>$23.95</td></tr>
+              <tr><td>Island BBQ Chicken</td><td>Marinated, boneless, skinless chicken thighs, grilled.</td><td>$14.50</td></tr>
+              <tr><td>Korean Chicken</td><td>Island-style chicken; choose regular or spicy.</td><td>$14.50</td></tr>
+              <tr><td>Teriyaki Beef</td><td>Teriyaki beef.</td><td>$15.95</td></tr>
+              <tr><td>Hamburger Steak</td><td>1/2 lb hamburger patty, sauteed onions and mushrooms, brown gravy.</td><td>$15.95</td></tr>
+              <tr><td>Kalua Pork</td><td>Slow-cooked, smoked pulled pork and cabbage.</td><td>$15.95</td></tr>
+              <tr><td>Chicken Katsu</td><td>Breaded, deep-fried chicken breast with katsu dipping sauce.</td><td>$14.50</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">A La Carte Sides</th></tr>
+              <tr><td>Side Green Salad</td><td>Green salad.</td><td>$4.95</td></tr>
+              <tr><td>Macaroni Salad</td><td>Macaroni salad.</td><td>$3 / $5</td></tr>
+              <tr><td>White Rice</td><td>White rice.</td><td>$2.00</td></tr>
+              <tr><td>Pork Fried Rice</td><td>Pork fried rice.</td><td>$5.95</td></tr>
+              <tr><td>Large Fries</td><td>Seasoned fries.</td><td>$5.95</td></tr>
+              <tr><td>Potatoes</td><td>Potatoes.</td><td>$4.00</td></tr>
+              <tr><td>Stir-Fry Veggies</td><td>Stir-fried vegetables.</td><td>$4.95</td></tr>
+              <tr><td>Sauces/Dressings</td><td>Sauce or dressing.</td><td>$0.50</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Big Island Salads</th></tr>
+              <tr><td>Island Deluxe Salad</td><td>Choice of grilled chicken or shrimp, grilled vegetables, and berries on greens. Add mahi-mahi or salmon for $3.</td><td>$14.95</td></tr>
+              <tr><td>Island Chicken Salad</td><td>Grilled Island BBQ chicken or chicken breast, tomatoes, cucumbers, and corn on greens.</td><td>$13.95</td></tr>
+              <tr><td>Coconut Shrimp Salad</td><td>Hand-breaded coconut shrimp on greens with curled cucumbers and carrots.</td><td>$13.95</td></tr>
+              <tr><td>Veggie Deluxe Salad</td><td>Extra grilled vegetables, avocado, cucumbers, and berries on greens.</td><td>$14.75</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Burgers and Sandwiches</th></tr>
+              <tr><td>Mahi Sandwich</td><td>Grilled mahi-mahi, lettuce, tomatoes, and side of tartar sauce.</td><td>$15.95</td></tr>
+              <tr><td>Kawai's Burger</td><td>1/2 lb burger, lettuce, tomatoes, onion, and extra cheese.</td><td>$13.95</td></tr>
+              <tr><td>Keoni's Burger</td><td>1/2 lb hamburger, lettuce, tomato, and onion.</td><td>$13.95</td></tr>
+              <tr><td>Ikaika's Burger</td><td>1/2 lb burger, bacon, cheese, lettuce, tomato, and onion.</td><td>$14.95</td></tr>
+              <tr><td>Paradise Chicken Sandwich or Burger</td><td>Grilled teriyaki chicken or 1/2 lb burger with grilled fresh pineapple.</td><td>$14.95</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Beverages</th></tr>
+              <tr><td>Lilikoi or Mango Iced Tea</td><td>Lilikoi or mango iced tea.</td><td>$3.95</td></tr>
+              <tr><td>Lilikoi or Mango Lemonade</td><td>Lilikoi or mango lemonade.</td><td>$3.95</td></tr>
+              <tr><td>Soft Drinks and Tea</td><td>Coke, Coke Zero, Sprite, sugar-free lemonade, unsweetened iced tea, or Arnold Palmer.</td><td>$2.95</td></tr>
+              <tr><td>Kona Blend Coffee</td><td>Available Saturday and Sunday only.</td><td>$3.00</td></tr>
+              <tr><td>Bottled Water</td><td>Bottled water.</td><td>$1.50</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Brunch All Day</th></tr>
+              <tr><td>Mini (1 Egg) or Regular Loco Moco</td><td>Beef patty, 1 or 2 eggs, and brown gravy on white rice.</td><td>$12 / $14.95</td></tr>
+              <tr><td>Mahimahi and Eggs</td><td>Grilled or Cajun mahi-mahi, 2 eggs, and white rice or potatoes.</td><td>$17.95</td></tr>
+              <tr><td>Kama'aina Combo</td><td>Spam, Portuguese sausage, 2 eggs, and fried rice.</td><td>$14.95</td></tr>
+              <tr><td>Spam, Bacon, or Portuguese Sausage and Eggs</td><td>Served with 2 eggs and potatoes or white rice.</td><td>$14.95</td></tr>
+              <tr><td>Spicy Spam Scramble</td><td>Spam, jalapenos, and cheese; served with white rice or potatoes.</td><td>$13.95</td></tr>
+              <tr><td>Hilo Omelette</td><td>Spam, bacon, and cheese; served with white rice or potatoes.</td><td>$14.95</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Island Crepes</th></tr>
+              <tr><td>Mauna Kea</td><td>Bananas, nuts, and sweet cream.</td><td>$7.95</td></tr>
+              <tr><td>Mauna Loa</td><td>Chocolate chips, nuts, and Nutella.</td><td>$7.95</td></tr>
+              <tr><td>Kilauea</td><td>Strawberries and drizzle.</td><td>$7.95</td></tr>
+              <tr><td>Hualalai</td><td>Pineapple and coconut syrup.</td><td>$7.95</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Pupus/Appetizers</th></tr>
+              <tr><td>Spam or BBQ Chicken Musubis</td><td>Choose Spam or BBQ chicken; 2 pieces.</td><td>$7.75</td></tr>
+              <tr><td>California Musubis</td><td>Imitation crab meat and mayonnaise; 2 pieces.</td><td>$7.95</td></tr>
+              <tr><td>Kalua Gau Gee</td><td>Deep-fried smoked pork wontons served with oriental sauce.</td><td>$5.95</td></tr>
+              <tr><td>Ahi Tuna Poke</td><td>Shoyu poke, Kona style.</td><td>$13.95</td></tr>
+              <tr><td>Coconut Shrimps</td><td>Coconut shrimp.</td><td>$9.00</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Island Favorites</th></tr>
+              <tr><td>Kanak Attack Loco Moco</td><td>Beef patty, kalua pork, Portuguese sausage, Spam, 2 eggs, and brown gravy on pork fried rice.</td><td>$18.95</td></tr>
+              <tr><td>Spicy Korean Chicken Loco</td><td>Spicy Korean chicken topped with 2 eggs and spicy sauce on white rice; no gravy.</td><td>$14.50</td></tr>
+              <tr><td>Kalua Pork, Spam, or Portuguese Sausage Loco Moco</td><td>Choose smoked pulled pork, Spam, or Portuguese sausage; 2 eggs on white rice topped with brown gravy.</td><td>$14.95</td></tr>
+              <tr><td>Curry Loco Moco</td><td>1/2 lb burger patty or chicken katsu, 2 eggs, and Japanese curry gravy on white rice.</td><td>$17.50</td></tr>
+              <tr><td>Char Siu Spam Scramble</td><td>Char siu pork, Spam, kamaboko, and onions scrambled with egg on fried rice.</td><td>$14.95</td></tr>
+              <tr><td>Chicken and Shrimp Stir-Fry</td><td>Chicken, shrimp, oriental sauce, and vegetables; served with white rice.</td><td>$16.95</td></tr>
+              <tr><td>Island Shrimp Plates</td><td>10 Hawaiian garlic shrimp (shell-on) or 7 fried coconut shrimp; served with white rice and green or macaroni salad.</td><td>$16.95</td></tr>
+              <tr><td>Island Style Saimin</td><td>Char siu, Spam, kamaboko, egg, and green onions.</td><td>$14.25</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="menu-category"><th colspan="3" scope="rowgroup">Seafood Specials</th></tr>
+              <tr><td>Teriyaki Salmon or Mahimahi</td><td>Made with the cafe's teriyaki sauce.</td><td>$17.95</td></tr>
+              <tr><td>Coconut Curry</td><td>Grilled chicken or fish topped with coconut curry.</td><td>$16.95 / $19.95</td></tr>
+              <tr><td>Grilled Seafood Mix</td><td>Grilled mahi-mahi or salmon and grilled shrimp.</td><td>$23.95</td></tr>
+              <tr><td>Grilled Salmon, Mahimahi, or Shrimp</td><td>Seasoned and grilled mahi-mahi, salmon, or 10 shrimp.</td><td>$17.95</td></tr>
+              <tr><td>Grilled Shrimp and BBQ Chicken</td><td>Grilled shrimp and BBQ chicken.</td><td>$17.50</td></tr>
+              <tr><td>Poke Bowl</td><td>Shoyu or spicy poke on rice with California crab mix, seafood salad, avocado, furikake, spicy mayo, Asian sauce, and a mini side of macaroni salad.</td><td>$19.95</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="menu-disclaimer">
+          Prices are subject to change. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions. Please advise us of any allergies you may have.
+        </p>
       </section>
     </main>
     <footer class="site-footer">
