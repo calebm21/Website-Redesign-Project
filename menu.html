@@ -8,11 +8,57 @@
     <link rel="stylesheet" href="style.css">
     <style>
       .menu-page .page-content {
-        width: min(100% - 2rem, 76rem);
+        width: min(100% - 1.5rem, 80rem);
       }
 
       .menu-page .intro {
         padding-bottom: 2rem;
+      }
+
+      .original-menu {
+        margin-bottom: 2rem;
+        padding: 1.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: 0.45rem;
+        background: #fffefa;
+      }
+
+      .original-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .original-menu-header h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 500;
+      }
+
+      .original-menu-pages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .original-menu-pages figure {
+        margin: 0;
+      }
+
+      .original-menu-pages img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--color-border);
+      }
+
+      .original-menu-pages figcaption {
+        padding-top: 0.5rem;
+        color: #5d5a53;
+        font-size: 0.9rem;
       }
 
       .menu-page .menu-section {
@@ -87,6 +133,15 @@
       }
 
       @media (max-width: 640px) {
+        .original-menu-header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .original-menu-pages {
+          grid-template-columns: 1fr;
+        }
+
         .menu-table {
           min-width: 42rem;
         }
@@ -116,7 +171,24 @@
         <h1>Our Menu</h1>
         <p>Island-style favorites, plates, salads, and more.</p>
       </section>
-      <section class="content-section menu-section" aria-label="Restaurant menu">
+      <section class="original-menu" aria-labelledby="original-menu-heading">
+        <div class="original-menu-header">
+          <h2 id="original-menu-heading">Island Style Cafe Menu</h2>
+          <a class="button" href="assets/island-style-cafe-menu.pdf" download="Island-Style-Cafe-Menu.pdf">Download the menu PDF</a>
+        </div>
+        <div class="original-menu-pages">
+          <figure>
+            <img src="assets/island-style-cafe-menu-page-1.png" alt="Original Island Style Cafe menu, page 1, with plate lunches, sides, salads, burgers, sandwiches, and beverages." width="1800" height="1390" loading="lazy" decoding="async">
+            <figcaption>Original menu, page 1</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/island-style-cafe-menu-page-2.png" alt="Original Island Style Cafe menu, page 2, with brunch, crepes, appetizers, island favorites, and seafood specials." width="1800" height="1390" loading="lazy" decoding="async">
+            <figcaption>Original menu, page 2</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="content-section menu-section" aria-labelledby="online-ordering-heading">
+        <h2 id="online-ordering-heading">Online Ordering</h2>
         <div class="menu-layout">
           <div class="menu-catalog">
             <div class="menu-search">
