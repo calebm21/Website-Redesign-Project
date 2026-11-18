@@ -89,7 +89,7 @@ a:focus-visible {
 }
 
 .page-content {
-  width: min(100% - 2.5rem, 68rem);
+  width: min(100% - 1.5rem, 80rem);
   margin: 0 auto;
   flex: 1;
 }
