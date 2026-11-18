@@ -4,7 +4,7 @@ Pages:
   Project Overview
   Home
   Menu
-    - Price calculator
+    - Shopping Cart
   About
   Contact
     - Map
