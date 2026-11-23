@@ -1,14 +1,18 @@
 <!doctype html>
+<!-- Overview page: Kenta -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="An overview of Island Style Cafe.">
+    <meta name="description" content="An overview of the Island Style Cafe website redesign project.">
     <title>Overview | Island Style Cafe</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="overview.css">
   </head>
+
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <a class="site-name" href="index.html">Island Style Cafe</a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -19,20 +23,101 @@
         <a href="contact.html">Contact Us</a>
       </nav>
     </header>
-    <main id="main-content" class="page-content">
-      <section class="intro">
-        <p class="eyebrow">Enter text here</p>
-        <h1>Enter text here</h1>
-        <p>Enter text here</p>
-        <a class="button" href="menu.html">Enter text here</a>
+
+    <main id="main-content" class="overview-main">
+
+      <!-- Project intro -->
+      <section class="overview-hero">
+        <p class="eyebrow">MIS 481 Website Redesign Project</p>
+        <h1>Island Style Cafe, redesigned.</h1>
+        <p>Island Style Cafe is a family-owned Hawaiian restaurant in Santee, CA. We redesigned its website to make it simple, clear, and easy to use.</p>
+        <div class="overview-buttons">
+          <a class="button" href="home.html">See the New Site</a>
+          <a class="button button-light" href="https://islandstylecafe.com/" target="_blank">See the Original Site</a>
+        </div>
       </section>
-      <section class="content-section">
-        <h2>Enter text here</h2>
-        <p>Enter text here</p>
-      </section>
+
+      <div class="page-content">
+
+        <!-- Before and after -->
+        <section class="overview-section">
+          <p class="eyebrow">Why We Redesigned</p>
+          <h2>Before and after</h2>
+
+          <div class="overview-tabs">
+            <button id="btn-old" class="overview-tab" type="button" onclick="showList(1)">Original Site</button>
+            <button id="btn-new" class="overview-tab" type="button" onclick="showList(2)">Our Redesign</button>
+          </div>
+
+          <ul id="list-old" class="overview-list">
+            <li>The home page is long, with more than 10 sections to scroll through.</li>
+            <li>Opening hours are shown in several places, and they do not always match.</li>
+            <li>Coupons, the app, rewards, and catering all compete with the menu and hours.</li>
+          </ul>
+
+          <ul id="list-new" class="overview-list">
+            <li>Five simple pages, with the same menu bar on every page.</li>
+            <li>A full menu you can search, with a shopping cart that adds tax and tip.</li>
+            <li>One clear set of hours, plus the address and a map.</li>
+            <li>Short text, big photos, and layouts that work on phones.</li>
+          </ul>
+        </section>
+
+        <!-- Site map -->
+        <section class="overview-section">
+          <p class="eyebrow">Site Map</p>
+          <h2>What's on each page</h2>
+
+          <div class="overview-pages">
+            <a class="overview-card" href="home.html">
+              <h3>Home</h3>
+              <p>A quick welcome to the cafe and its highlights.</p>
+            </a>
+            <a class="overview-card" href="menu.html">
+              <h3>Menu</h3>
+              <p>The full menu with search and an online shopping cart.</p>
+            </a>
+            <a class="overview-card" href="about.html">
+              <h3>About</h3>
+              <p>The family's story, from the Big Island to San Diego.</p>
+            </a>
+            <a class="overview-card" href="contact.html">
+              <h3>Contact Us</h3>
+              <p>Phone, address, hours, and a map.</p>
+            </a>
+          </div>
+        </section>
+
+      </div>
     </main>
+
     <footer class="site-footer">
       <p>This page is an academic project for the MIS 481 course at SDSU</p>
     </footer>
+
+    <script>
+      // Before / After buttons
+      // a = 1 shows the original site list, a = 2 shows our redesign list
+      function showList(a) {
+        let b = document.getElementById("list-old");
+        let c = document.getElementById("list-new");
+        let d = document.getElementById("btn-old");
+        let e = document.getElementById("btn-new");
+
+        if (a == 1) {
+          b.style.display = "block";
+          c.style.display = "none";
+          d.className = "overview-tab active";
+          e.className = "overview-tab";
+        } else {
+          b.style.display = "none";
+          c.style.display = "block";
+          d.className = "overview-tab";
+          e.className = "overview-tab active";
+        }
+      }
+
+      showList(1); // start with the original site
+    </script>
   </body>
 </html>

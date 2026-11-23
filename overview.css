@@ -1,0 +1,141 @@
+/* Overview page styles (Kenta) */
+
+.overview-main {
+  flex: 1;
+}
+
+/* Project intro */
+.overview-hero {
+  padding: 120px 64px;
+  color: #fff;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("assets/overview-hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.overview-hero .eyebrow {
+  color: #f1e8df;
+}
+
+.overview-hero p {
+  max-width: 600px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.overview-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button-light {
+  padding: 11px 16px;
+  border: 2px solid #fff;
+  background: transparent;
+}
+
+.button-light:hover {
+  color: var(--color-accent-dark);
+  background: #fff;
+}
+
+/* Sections */
+.overview-section {
+  padding: 64px 0 24px;
+}
+
+.overview-section h2 {
+  margin-bottom: 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+/* Before and after */
+.overview-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.overview-tab {
+  padding: 10px 18px;
+  border: 2px solid var(--color-accent);
+  border-radius: 6px;
+  color: var(--color-accent-dark);
+  background: #fffefa;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overview-tab.active {
+  color: #fff;
+  background: var(--color-accent);
+}
+
+.overview-list {
+  max-width: 720px;
+  margin: 0;
+  padding: 24px 24px 24px 44px;
+  border-radius: 8px;
+  background: #efe3d2;
+  color: #5d5a53;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Site map */
+.overview-pages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.overview-card {
+  display: block;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fffefa;
+  text-decoration: none;
+}
+
+.overview-card:hover {
+  border-color: var(--color-accent);
+}
+
+.overview-card h3 {
+  margin: 0 0 8px;
+  color: var(--color-accent-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.overview-card p {
+  margin: 0;
+  color: #5d5a53;
+  line-height: 1.6;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .overview-pages {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .overview-hero {
+    padding: 72px 20px;
+  }
+
+  .overview-pages {
+    grid-template-columns: 1fr;
+  }
+}
