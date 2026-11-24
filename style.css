@@ -475,3 +475,249 @@ h1 {
     position: static;
   }
 }
+
+.about-page{
+  flex: 1;
+}
+
+.about-us-intro{
+  display: flex;
+  align-items: stretch;
+  min-height: 24rem;
+  background-color: rgb(3, 57, 3);
+}
+
+.about-us-text,.about-us-intro-image{
+  flex:1;
+  min-width: 0;
+}
+
+.about-us-intro-image{
+  position: relative;
+}
+
+.about-us-intro-image img{
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-us-text{
+  color: #f1e8df;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  flex: 0 0 50%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 2rem clamp(1.5rem, 5vw, 5rem);
+}
+
+.about-us-text > .eyebrow{
+  color:blanchedalmond;
+}
+
+.about-us-sub-text{
+  font-size: 20px;
+}
+@media (max-width: 650px) {
+  .about-us-intro{
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .about-us-text, .about-us-intro-image{
+    flex: none;
+  }
+
+  .about-us-intro-image{
+    height: clamp(220px, 56vw, 360px);
+  }
+}
+
+.content-section-our-story{
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.content-section-our-story h2 {
+  margin-bottom: 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+}
+
+.content-section-our-story p {
+  color: #5d5a53;
+  line-height: 1.7;
+}
+
+.our-story-image, .our-story-text{
+  flex:1;
+  min-width: 0;
+}
+
+.our-story-image img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 650px){
+  .content-section-our-story{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+}
+
+.button{
+  font-family: inherit;
+  font-weight: 800;
+}
+
+.content-section-seat-at-table{
+  padding-block: 1.75rem;
+  background-color: #efe3d2;
+}
+
+.seat-at-the-table-layout{
+  display: flex;
+  align-items: center;
+  gap:30px;
+}
+
+.seat-at-the-table-text{
+  text-align: center;
+}
+
+.seat-at-table-text h2{
+  margin-bottom: 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+}
+
+.seat-at-table-text p{
+  color: #5d5a53;
+  line-height: 1.7;
+}
+
+.seat-at-table-img img{
+  display: block;
+  width: 100%;
+  height: clamp(180px, 22vw, 280px);
+  object-fit: cover;
+}
+
+.seat-at-table-text, .seat-at-table-img{
+  flex:1;
+  min-width: 0;
+}
+
+@media (max-width: 650px){
+  .content-section-seat-at-table{
+    padding-block: 1.5rem;
+  }
+
+  .seat-at-the-table-layout{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .seat-at-table-img img{
+    height: clamp(180px, 55vw, 280px);
+    object-fit: cover;
+  }
+}
+
+.about-us-map-header{
+  padding-left: 15px;
+}
+.content-section-map h2{
+  margin-bottom: 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+}
+
+.content-section-map p{
+  color: #5d5a53;
+  line-height: 1.7;
+}
+
+.content-section-map .location-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  border: 1px solid var(--color-border, #ded9cf);
+  border-radius: 7px;
+  overflow: hidden;
+  background-color: #fffdf7;
+}
+
+.content-section-map .location-details {
+  padding: clamp(1.5rem, 3vw, 2.125rem);
+}
+
+.content-section-map .location-details h2,
+.content-section-map .location-details h3 {
+  font: 400 1.8rem/1.12 Georgia, "Times New Roman", serif;
+}
+
+.content-section-map address {
+  font-style: normal;
+}
+
+.content-section-map .phone {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.content-section-map .hours {
+  margin-block: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border, #ded9cf);
+}
+
+.content-section-map .map {
+  position: relative;
+  min-height: 360px;
+}
+
+.content-section-map .map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.content-section-map{
+  margin-block: 3rem 4rem;
+}
+
+@media (max-width: 650px){
+  .content-section-map{
+    margin-block: 2rem 2rem;
+  }
+
+  .content-section-map .location-layout{
+    grid-template-columns: minmax(0,1fr);
+
+  }
+
+  .content-section-map .map{
+    min-height: 300px;
+  }
+}
