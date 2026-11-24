@@ -482,13 +482,9 @@ h1 {
 
 .about-us-intro{
   display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  background-color: var(--color-accent);
+  align-items: stretch;
+  min-height: 24rem;
+  background-color: rgb(3, 57, 3);
 }
 
 .about-us-text,.about-us-intro-image{
@@ -496,11 +492,18 @@ h1 {
   min-width: 0;
 }
 
+.about-us-intro-image{
+  position: relative;
+}
+
 .about-us-intro-image img{
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: none;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .about-us-text{
@@ -510,8 +513,10 @@ h1 {
   justify-content: center;
   align-items: flex-start;
   text-align: left;
-  margin-left: 90px;
-  margin-right: 90px;
+  flex: 0 0 50%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 2rem clamp(1.5rem, 5vw, 5rem);
 }
 
 .about-us-text > .eyebrow{
@@ -524,11 +529,15 @@ h1 {
 @media (max-width: 650px) {
   .about-us-intro{
     flex-direction: column;
-    align-items: stretch;
+    min-height: 0;
   }
 
-  .about-us-intro img{
-    margin: 0 auto;
+  .about-us-text, .about-us-intro-image{
+    flex: none;
+  }
+
+  .about-us-intro-image{
+    height: clamp(220px, 56vw, 360px);
   }
 }
 
@@ -537,6 +546,7 @@ h1 {
   align-items: center;
   gap: 30px;
   padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
 .content-section-our-story h2 {
@@ -560,6 +570,15 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (max-width: 650px){
+  .content-section-our-story{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
 }
 
 .button{
@@ -606,10 +625,26 @@ h1 {
   min-width: 0;
 }
 
-.content-section-map{
-  padding-block: 3em;
+@media (max-width: 650px){
+  .content-section-seat-at-table{
+    padding-block: 1.5rem;
+  }
+
+  .seat-at-the-table-layout{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .seat-at-table-img img{
+    height: clamp(180px, 55vw, 280px);
+    object-fit: cover;
+  }
 }
 
+.about-us-map-header{
+  padding-left: 15px;
+}
 .content-section-map h2{
   margin-bottom: 0.75rem;
   font-family: Georgia, "Times New Roman", serif;
@@ -620,4 +655,69 @@ h1 {
 .content-section-map p{
   color: #5d5a53;
   line-height: 1.7;
+}
+
+.content-section-map .location-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  border: 1px solid var(--color-border, #ded9cf);
+  border-radius: 7px;
+  overflow: hidden;
+  background-color: #fffdf7;
+}
+
+.content-section-map .location-details {
+  padding: clamp(1.5rem, 3vw, 2.125rem);
+}
+
+.content-section-map .location-details h2,
+.content-section-map .location-details h3 {
+  font: 400 1.8rem/1.12 Georgia, "Times New Roman", serif;
+}
+
+.content-section-map address {
+  font-style: normal;
+}
+
+.content-section-map .phone {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.content-section-map .hours {
+  margin-block: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border, #ded9cf);
+}
+
+.content-section-map .map {
+  position: relative;
+  min-height: 360px;
+}
+
+.content-section-map .map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.content-section-map{
+  margin-block: 3rem 4rem;
+}
+
+@media (max-width: 650px){
+  .content-section-map{
+    margin-block: 2rem 2rem;
+  }
+
+  .content-section-map .location-layout{
+    grid-template-columns: minmax(0,1fr);
+
+  }
+
+  .content-section-map .map{
+    min-height: 300px;
+  }
 }
