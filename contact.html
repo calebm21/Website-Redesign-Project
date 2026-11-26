@@ -7,8 +7,10 @@
     <title>Contact Us | Island Style Cafe</title>
     <link rel="stylesheet" href="style.css">
   </head>
+  
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header class="site-header">
       <a class="site-name" href="index.html">Island Style Cafe</a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -19,16 +21,53 @@
         <a href="contact.html" aria-current="page">Contact Us</a>
       </nav>
     </header>
-    <main id="main-content" class="page-content">
-      <section class="intro">
-        <p class="eyebrow">Enter text here</p>
-        <h1>Enter text here</h1>
-        <p>Enter text here</p>
+
+    <main id="main-content">
+      <section class="page-content contact-section">
+        <h1>Contact Us</h1>
+        <form id="contact-form">
+          <div class="contact-form-input">
+            <label for="name">Name<span style="color: red;">*</span></label>
+            <input id="name" type="text" name="name" required>
+          </div>
+          <div class="contact-form-input">
+            <label for="email">Email<span style="color: red;">*</span></label>
+            <input id="email" type="email" name="email" required>
+          </div>
+          <div class="contact-form-input">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" name="phone">
+          </div>
+          <div class="contact-form-input">
+            <label for="message">Message<span style="color: red;">*</span></label>
+            <textarea id="message" rows="10" name="message" required></textarea>
+          </div>
+        </form>
       </section>
-      <section class="content-section">
-        <h2>Enter text here</h2>
-        <p>Enter text here</p>
-      </section>
+
+        <section class="page-content content-section-map">
+            <div class="about-us-map-header">
+              <p class="eyebrow">Find Us</p>
+              <h2>Visit us in Santee</h2>
+            </div>
+            <div class="location-layout">
+              <div class="location-details">
+                <h3>Island Style Cafe</h3>
+                <address>9828 Magnolia Avenue<br>Santee, CA 92071</address>
+                <a class="phone" href="tel:+16194564577">(619) 456-4577</a>
+                <div class="hours">
+                  <strong>Regular Hours</strong>
+                  <p><br>Tuesday–Saturday · 11 am–7:30 pm<br>
+                  Sunday · 11 am–5 pm<br>
+                  Monday · Closed</p>
+                </div>
+                <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Island+Style+Cafe%2C+9828+Magnolia+Ave%2C+Santee%2C+CA+92071">Get Directions</a>
+              </div>
+              <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3351.606901102331!2d-116.97552288893435!3d32.855658373520704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dbfe69674e77bf%3A0xaace464eabade34!2sIsland%20Style%20Cafe!5e0!3m2!1sen!2sus!4v1795224164039!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+        </section>
     </main>
     <footer class="site-footer">
       <p>This page is an academic project for the MIS 481 course at SDSU</p>
