@@ -1,0 +1,4 @@
+<!-- Wave shape for the bottom of the top photo (overview.css) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+  <path fill="#f7f5f0" d="M0 48 C120 20 240 8 360 20 S600 64 720 64 S960 32 1080 20 S1320 12 1440 32 V80 H0 Z"/>
+</svg>

@@ -1,7 +1,7 @@
 https://islandstylecafe.com/
 
 Pages:
-  Project Overview
+  Project Overview - Kenta
   Home
   Menu
     - Shopping Cart
