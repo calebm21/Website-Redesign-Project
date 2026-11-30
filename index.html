@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="An overview of the Island Style Cafe website redesign project.">
     <title>Overview | Island Style Cafe</title>
+    <!-- Fonts from Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="overview.css">
   </head>
@@ -24,66 +26,74 @@
       </nav>
     </header>
 
-    <main id="main-content" class="overview-main">
+    <main id="main-content" class="overview">
 
-      <!-- Project intro -->
-      <section class="overview-hero">
-        <p class="eyebrow">MIS 481 Website Redesign Project</p>
-        <h1>Island Style Cafe, redesigned.</h1>
-        <p>Island Style Cafe is a family-owned Hawaiian restaurant in Santee, CA. We redesigned its website to make it simple, clear, and easy to use.</p>
-        <div class="overview-buttons">
-          <a class="button" href="home.html">See the New Site</a>
-          <a class="button button-light" href="https://islandstylecafe.com/" target="_blank">See the Original Site</a>
+      <!-- Top photo -->
+      <section class="hero">
+        <p class="eyebrow">MIS 481 · Redesign Project</p>
+        <h1>Island Style Cafe,<br><span class="yellow">redesigned.</span></h1>
+        <p class="hero-text">A family-owned Hawaiian cafe in Santee, CA. Same aloha, a much simpler website.</p>
+        <div class="hero-buttons">
+          <a class="button" href="home.html">See the Redesign</a>
+          <a class="button button-light" href="https://islandstylecafe.com/" target="_blank">Original Site ↗</a>
         </div>
       </section>
 
       <div class="page-content">
 
-        <!-- Before and after -->
-        <section class="overview-section">
-          <p class="eyebrow">Why We Redesigned</p>
-          <h2>Before and after</h2>
+        <!-- Before / After -->
+        <section class="section">
+          <p class="eyebrow">Why Redesign</p>
+          <h2>What we fixed</h2>
 
-          <div class="overview-tabs">
-            <button id="btn-old" class="overview-tab" type="button" onclick="showList(1)">Original Site</button>
-            <button id="btn-new" class="overview-tab" type="button" onclick="showList(2)">Our Redesign</button>
+          <div class="tabs">
+            <button id="before-btn" class="tab" type="button" onclick="showList(1)">Before</button>
+            <button id="after-btn" class="tab" type="button" onclick="showList(2)">After</button>
           </div>
 
-          <ul id="list-old" class="overview-list">
-            <li>The home page is long, with more than 10 sections to scroll through.</li>
-            <li>Opening hours are shown in several places, and they do not always match.</li>
-            <li>Coupons, the app, rewards, and catering all compete with the menu and hours.</li>
+          <ul id="before" class="list">
+            <li>Long home page with 10+ sections.</li>
+            <li>Hours listed in many places, and they don't match.</li>
+            <li>Coupons and promos crowd out the menu and hours.</li>
           </ul>
 
-          <ul id="list-new" class="overview-list">
-            <li>Five simple pages, with the same menu bar on every page.</li>
-            <li>A full menu you can search, with a shopping cart that adds tax and tip.</li>
-            <li>One clear set of hours, plus the address and a map.</li>
-            <li>Short text, big photos, and layouts that work on phones.</li>
+          <ul id="after" class="list">
+            <li>5 simple pages, one menu bar.</li>
+            <li>Searchable menu with a cart that adds tax and tip.</li>
+            <li>One set of hours, plus a map.</li>
+            <li>Short text, big photos, phone-friendly.</li>
           </ul>
         </section>
 
-        <!-- Site map -->
-        <section class="overview-section">
+        <!-- Page cards -->
+        <section class="section">
           <p class="eyebrow">Site Map</p>
-          <h2>What's on each page</h2>
+          <h2>Explore the pages</h2>
 
-          <div class="overview-pages">
-            <a class="overview-card" href="home.html">
+          <div class="cards">
+            <a class="card" href="home.html">
+              <span class="card-num">01</span>
               <h3>Home</h3>
-              <p>A quick welcome to the cafe and its highlights.</p>
+              <p>Welcome and highlights.</p>
+              <span class="card-arrow">→</span>
             </a>
-            <a class="overview-card" href="menu.html">
+            <a class="card" href="menu.html">
+              <span class="card-num">02</span>
               <h3>Menu</h3>
-              <p>The full menu with search and an online shopping cart.</p>
+              <p>Full menu, search, and cart.</p>
+              <span class="card-arrow">→</span>
             </a>
-            <a class="overview-card" href="about.html">
+            <a class="card" href="about.html">
+              <span class="card-num">03</span>
               <h3>About</h3>
-              <p>The family's story, from the Big Island to San Diego.</p>
+              <p>The family's story, from the Big Island.</p>
+              <span class="card-arrow">→</span>
             </a>
-            <a class="overview-card" href="contact.html">
+            <a class="card" href="contact.html">
+              <span class="card-num">04</span>
               <h3>Contact Us</h3>
-              <p>Phone, address, hours, and a map.</p>
+              <p>Hours, address, and map.</p>
+              <span class="card-arrow">→</span>
             </a>
           </div>
         </section>
@@ -97,27 +107,28 @@
 
     <script>
       // Before / After buttons
-      // a = 1 shows the original site list, a = 2 shows our redesign list
-      function showList(a) {
-        let b = document.getElementById("list-old");
-        let c = document.getElementById("list-new");
-        let d = document.getElementById("btn-old");
-        let e = document.getElementById("btn-new");
+      // num = 1: show the "Before" list
+      // num = 2: show the "After" list
+      function showList(num) {
+        let before = document.getElementById("before");
+        let after = document.getElementById("after");
+        let beforeBtn = document.getElementById("before-btn");
+        let afterBtn = document.getElementById("after-btn");
 
-        if (a == 1) {
-          b.style.display = "block";
-          c.style.display = "none";
-          d.className = "overview-tab active";
-          e.className = "overview-tab";
+        if (num == 1) {
+          before.style.display = "block";
+          after.style.display = "none";
+          beforeBtn.className = "tab active";
+          afterBtn.className = "tab";
         } else {
-          b.style.display = "none";
-          c.style.display = "block";
-          d.className = "overview-tab";
-          e.className = "overview-tab active";
+          before.style.display = "none";
+          after.style.display = "block";
+          beforeBtn.className = "tab";
+          afterBtn.className = "tab active";
         }
       }
 
-      showList(1); // start with the original site
+      showList(1); // show "Before" first
     </script>
   </body>
 </html>
