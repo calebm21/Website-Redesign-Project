@@ -721,3 +721,20 @@ h1 {
     min-height: 300px;
   }
 }
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contact-form-input {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contact-section {
+  max-width: 50vw;
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
