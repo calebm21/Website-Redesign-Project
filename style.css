@@ -12,6 +12,15 @@
   --color-border: #ded9cf;
 }
 
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --color-accent: #d68a66;
+  --color-accent-dark: #f0b295;
+  --color-border: #48443e;
+  color: #f3eee6;
+  background: #171816;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -179,6 +188,28 @@ h1 {
 
 .site-footer p {
   margin: 0;
+}
+
+.theme-toggle {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-accent-dark);
+  background: #fffefa;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #f1e8df;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #c4774d;
+  outline-offset: 3px;
 }
 
 @media (max-width: 640px) {
@@ -728,6 +759,21 @@ h1 {
   gap: 30px;
 }
 
+#contact-form input,
+#contact-form textarea {
+  min-height: 2.6rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.3rem;
+  color: inherit;
+  background: #fffefa;
+  font: inherit;
+}
+
+#contact-form textarea {
+  resize: vertical;
+}
+
 .contact-form-input {
   display: flex;
   flex-direction: column;
@@ -737,4 +783,68 @@ h1 {
 .contact-section {
   max-width: 50vw;
   padding: clamp(4rem, 10vw, 8rem) 0;
+}
+
+body[data-theme="dark"] .site-header,
+body[data-theme="dark"] .site-footer,
+body[data-theme="dark"] .theme-toggle,
+body[data-theme="dark"] .original-menu,
+body[data-theme="dark"] .menu-table-scroll,
+body[data-theme="dark"] .menu-page .menu-search-empty,
+body[data-theme="dark"] .menu-page .cart-panel,
+body[data-theme="dark"] .menu-page .menu-price-choice,
+body[data-theme="dark"] .menu-page .cart-panel select,
+body[data-theme="dark"] .menu-page .cart-panel input,
+body[data-theme="dark"] .tab,
+body[data-theme="dark"] .list,
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .content-section-seat-at-table,
+body[data-theme="dark"] .content-section-map .location-layout,
+body[data-theme="dark"] #contact-form input,
+body[data-theme="dark"] #contact-form textarea {
+  background: #22241f;
+}
+
+body[data-theme="dark"] .theme-toggle:hover,
+body[data-theme="dark"] .site-nav a:hover,
+body[data-theme="dark"] .site-nav a[aria-current="page"],
+body[data-theme="dark"] .menu-page .cart-remove:hover,
+body[data-theme="dark"] .tab:hover,
+body[data-theme="dark"] .menu-table .menu-category th {
+  background: #32342e;
+}
+
+body[data-theme="dark"] .intro > p:not(.eyebrow),
+body[data-theme="dark"] .content-section p,
+body[data-theme="dark"] .site-footer,
+body[data-theme="dark"] .original-menu-pages figcaption,
+body[data-theme="dark"] .menu-page .menu-search-empty,
+body[data-theme="dark"] .menu-page .menu-price-label,
+body[data-theme="dark"] .menu-page .cart-empty,
+body[data-theme="dark"] .menu-page .checkout-note,
+body[data-theme="dark"] .menu-page .cart-item-unit-price,
+body[data-theme="dark"] .seat-at-table-text p,
+body[data-theme="dark"] .content-section-our-story p,
+body[data-theme="dark"] .content-section-map p,
+body[data-theme="dark"] .tab,
+body[data-theme="dark"] .card p {
+  color: #c7c1b7;
+}
+
+body[data-theme="dark"] .menu-table td:nth-child(2),
+body[data-theme="dark"] .menu-page .menu-search input,
+body[data-theme="dark"] .menu-page .cart-panel select,
+body[data-theme="dark"] .menu-page .cart-panel input,
+body[data-theme="dark"] .menu-page .menu-price-choice,
+body[data-theme="dark"] #contact-form input,
+body[data-theme="dark"] #contact-form textarea {
+  color: #f3eee6;
+  border-color: var(--color-border);
+  background: #22241f;
+}
+
+body[data-theme="dark"] .menu-page .cart-remove,
+body[data-theme="dark"] .text-link,
+body[data-theme="dark"] .card h3 {
+  color: var(--color-accent-dark);
 }
