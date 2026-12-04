@@ -33,6 +33,14 @@ body {
   flex-direction: column;
 }
 
+.home-page {
+  background-image:
+    linear-gradient(rgb(12 22 17 / 78%), rgb(12 22 17 / 84%)),
+    url("assets/island-style-cafe-family.png");
+  background-position: center;
+  background-size: cover;
+}
+
 a {
   color: inherit;
 }
@@ -133,12 +141,69 @@ h1 {
   line-height: 1.05;
 }
 
-.intro > p:not(.eyebrow) {
+.intro p:not(.eyebrow) {
   max-width: 40rem;
   margin-bottom: 1.75rem;
   color: #5d5a53;
   font-size: clamp(1.05rem, 2.5vw, 1.25rem);
   line-height: 1.7;
+}
+
+.home-page .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: none;
+}
+
+.home-page .home-page-image {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+}
+
+.home-page .intro-copy {
+  text-align: center;
+}
+
+.home-page .intro-copy h1 {
+  max-width: 16ch;
+  margin: 0 auto 1.25rem;
+  color: #f5e9c9;
+  font-size: clamp(2.8rem, 5vw, 4.75rem);
+  font-weight: 750;
+}
+
+.home-page .intro-copy > p {
+  margin: 0 auto 1.75rem;
+  color: #fff;
+}
+
+.home-page .intro-copy .button {
+  border: 2px solid #788548;
+  color: #f5e9c9;
+  background: #17432e;
+}
+
+.home-page .intro-copy .button:hover {
+  border-color: #9aa45a;
+  background: #103522;
+}
+
+.home-page .content-section {
+  color: #f5e9c9;
+  border-top-color: rgb(245 233 201 / 45%);
+}
+
+.home-page .content-section h2,
+.home-page .text-link {
+  color: #f5e9c9;
+}
+
+.home-page .content-section p {
+  color: #fff;
 }
 
 .button {
@@ -231,6 +296,16 @@ h1 {
 
   .intro {
     padding: 4rem 0;
+  }
+
+  .home-page .intro {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .home-page .home-page-image {
+    max-width: 24rem;
+    margin-inline: auto;
   }
 }
 
