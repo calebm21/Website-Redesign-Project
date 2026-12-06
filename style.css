@@ -5,48 +5,48 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --color-background: #f7f3ed;
-  --color-surface: #efe0cc;
-  --color-surface-warm: #f8e6e9;
-  --color-surface-tropical: #e3f0f3;
-  --color-text: #332d35;
-  --color-muted: #554d58;
-  --color-accent: #a63c69;
-  --color-accent-dark: #783351;
-  --color-button: #ae3e6c;
-  --color-button-hover: #823151;
-  --color-ocean: #356f88;
-  --color-ocean-dark: #23485f;
-  --color-gold: #e7b64f;
-  --color-border: #ddc8d0;
-  --color-focus: #8f385a;
+  --color-background: #f4f2e8;
+  --color-surface: #e6e6e6;
+  --color-surface-warm: #fff1bd;
+  --color-surface-tropical: #d8eee8;
+  --color-text: #292820;
+  --color-muted: #56564d;
+  --color-accent: #078678;
+  --color-accent-dark: #07594f;
+  --color-button: #087c70;
+  --color-button-hover: #07594f;
+  --color-ocean: #087c70;
+  --color-ocean-dark: #07594f;
+  --color-gold: #f2c400;
+  --color-border: #c9c7b9;
+  --color-focus: #07594f;
   --color-danger: #a33b4b;
-  --color-disabled: #736b70;
-  --color-sunset: linear-gradient(125deg, #f1d27b 0%, #efc3d0 56%, #c5dfe6 100%);
+  --color-disabled: #736f64;
+  --color-sunset: linear-gradient(125deg, #f2c400 0%, #f39a17 56%, #63bba7 100%);
   color: var(--color-text);
   background: var(--color-background);
 }
 
 body[data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #19232d;
-  --color-surface: #232e38;
-  --color-surface-warm: #35343d;
-  --color-surface-tropical: #263b3d;
-  --color-text: #f7eddf;
-  --color-muted: #d2c1b4;
-  --color-accent: #f49a73;
-  --color-accent-dark: #ffd082;
-  --color-button: #b84a3f;
-  --color-button-hover: #8d4651;
-  --color-ocean: #24767b;
-  --color-ocean-dark: #143f4b;
-  --color-gold: #ffd078;
-  --color-border: #59494a;
-  --color-focus: #ffd082;
+  --color-background: #182923;
+  --color-surface: #23362f;
+  --color-surface-warm: #3c3828;
+  --color-surface-tropical: #203f39;
+  --color-text: #f4efe2;
+  --color-muted: #cec9b8;
+  --color-accent: #f39a17;
+  --color-accent-dark: #ffd84a;
+  --color-button: #087c70;
+  --color-button-hover: #07594f;
+  --color-ocean: #168d7d;
+  --color-ocean-dark: #0c5148;
+  --color-gold: #ffd84a;
+  --color-border: #5b6654;
+  --color-focus: #ffd84a;
   --color-danger: #ff9b83;
-  --color-disabled: #69616a;
-  --color-sunset: linear-gradient(125deg, #78573c 0%, #704b57 56%, #465565 100%);
+  --color-disabled: #696b5e;
+  --color-sunset: linear-gradient(125deg, #785f23 0%, #805026 56%, #285c52 100%);
   --brown: var(--color-accent-dark);
   --orange: var(--color-accent);
   --dark-orange: var(--color-button-hover);
@@ -236,7 +236,7 @@ h1 {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(115deg, rgb(21 83 92 / 76%), rgb(119 55 71 / 70%));
+  background: linear-gradient(115deg, rgb(7 83 72 / 78%), rgb(168 91 23 / 64%));
   content: "";
 }
 
@@ -302,12 +302,12 @@ h1 {
 .intro-copy .button {
   border: 2px solid var(--color-gold);
   color: #fff;
-  background: var(--color-ocean);
+  background: var(--color-button);
 }
 
 .intro-copy .button:hover {
   border-color: var(--color-gold);
-  background: var(--color-ocean-dark);
+  background: var(--color-button-hover);
 }
 
 .home-page .instagram-section {
@@ -1577,7 +1577,7 @@ body[data-theme="dark"] .tab.active {
   position: relative;
   padding: 80px 64px 110px;
   color: white;
-  background-image: linear-gradient(to right, rgb(48 34 48 / 88%), rgb(121 59 67 / 62%), rgb(219 119 74 / 22%)), url("assets/overview-hero.jpg");
+  background-image: linear-gradient(to right, rgb(7 70 62 / 88%), rgb(8 124 112 / 64%), rgb(243 154 23 / 24%)), url("assets/overview-hero.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -1680,14 +1680,14 @@ body[data-theme="dark"] .tab.active {
 .overview .button {
   padding: 14px 26px;
   border-radius: 999px;
-  background: var(--orange);
+  background: var(--color-button);
   font-weight: 700;
-  box-shadow: 0 8px 20px rgb(184 74 63 / 35%);
+  box-shadow: 0 8px 20px rgb(7 89 79 / 35%);
   transition: 0.2s;
 }
 
 .overview .button:hover {
-  background: var(--dark-orange);
+  background: var(--color-button-hover);
   transform: translateY(-2px);
 }
 
