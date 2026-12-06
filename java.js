@@ -4,6 +4,17 @@ const isValidPhoneNumber = (value) => {
   return /^\+?[\d\s().-]+$/.test(phone) && digitCount >= 7 && digitCount <= 15;
 };
 
+const submitForm = async (form) => {
+  const response = await fetch(form.action, {
+    method: form.method,
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(new FormData(form)).toString()
+  });
+  if (!response.ok) {
+    throw new Error(`The form request failed with status ${response.status}.`);
+  }
+};
+
 (function () {
   const storageKey = "island-style-cafe-theme";
   const root = document.body;
@@ -74,10 +85,9 @@ const isValidPhoneNumber = (value) => {
   if (!contactForm) return;
 
   const status = document.querySelector("#contact-form-status");
-  if (!status) {
-    throw new Error("The contact form status message is missing.");
-  }
-
+  const successDialog = document.querySelector("#contact-success-dialog");
+  const successCloseButton = document.querySelector("#contact-success-close");
+  const submitButton = contactForm.querySelector('button[type="submit"]');
   const nameInput = contactForm.querySelector("#name");
   const emailInput = contactForm.querySelector("#email");
   const phoneInput = contactForm.querySelector("#phone");
@@ -86,6 +96,10 @@ const isValidPhoneNumber = (value) => {
   const ratingFieldset = contactForm.querySelector("#review-rating");
   const ratingInputs = Array.from(contactForm.querySelectorAll('input[name="rating"]'));
   if (
+    !status ||
+    !successDialog ||
+    !successCloseButton ||
+    !submitButton ||
     !nameInput ||
     !emailInput ||
     !phoneInput ||
@@ -132,10 +146,26 @@ const isValidPhoneNumber = (value) => {
   reasonSelect.addEventListener("change", updateRatingVisibility);
   updateRatingVisibility();
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    status.hidden = false;
+    status.hidden = true;
+    submitButton.disabled = true;
+    try {
+      await submitForm(contactForm);
+      contactForm.reset();
+      updateRatingVisibility();
+      validateName();
+      validatePhone();
+      validateMessage();
+      successDialog.showModal();
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : "The message could not be submitted. Please try again.";
+      status.hidden = false;
+    } finally {
+      submitButton.disabled = false;
+    }
   });
+  successCloseButton.addEventListener("click", () => successDialog.close());
 })();
 
 (() => {
@@ -164,15 +194,20 @@ const isValidPhoneNumber = (value) => {
   const checkoutTotal = document.querySelector("#checkout-total");
   const checkoutForm = document.querySelector("#checkout-form");
   const checkoutConfirmation = document.querySelector("#checkout-confirmation");
-  const checkoutConfirmationMessage = document.querySelector("#checkout-confirmation-message");
-  const checkoutConfirmationNote = document.querySelector("#checkout-confirmation-note");
   const checkoutBackButton = document.querySelector("#checkout-back");
   const checkoutDoneButton = document.querySelector("#checkout-done");
   const placeOrderButton = document.querySelector("#place-order-button");
+  const orderSubmitError = document.querySelector("#order-submit-error");
+  const orderDetailsInput = document.querySelector("#order-details");
+  const orderSubtotalInput = document.querySelector("#order-subtotal");
+  const orderTaxInput = document.querySelector("#order-tax");
+  const orderTipInput = document.querySelector("#order-tip");
+  const orderTotalInput = document.querySelector("#order-total");
   const orderNameInput = document.querySelector("#order-name");
   const orderPhoneInput = document.querySelector("#order-phone");
   const orderMessageInput = document.querySelector("#order-message");
   const fulfillmentSelect = document.querySelector("#order-fulfillment");
+  const pickupTimeInput = document.querySelector("#pickup-time");
 
   if (
     !searchInput ||
@@ -197,15 +232,20 @@ const isValidPhoneNumber = (value) => {
     !checkoutTotal ||
     !checkoutForm ||
     !checkoutConfirmation ||
-    !checkoutConfirmationMessage ||
-    !checkoutConfirmationNote ||
     !checkoutBackButton ||
     !checkoutDoneButton ||
     !placeOrderButton ||
+    !orderSubmitError ||
+    !orderDetailsInput ||
+    !orderSubtotalInput ||
+    !orderTaxInput ||
+    !orderTipInput ||
+    !orderTotalInput ||
     !orderNameInput ||
     !orderPhoneInput ||
     !orderMessageInput ||
-    !fulfillmentSelect
+    !fulfillmentSelect ||
+    !pickupTimeInput
   ) {
     throw new Error("The menu cart interface is incomplete.");
   }
@@ -355,20 +395,20 @@ const isValidPhoneNumber = (value) => {
       isValidPhoneNumber(orderPhoneInput.value) ? "" : "Enter a valid phone number with 7 to 15 digits."
     );
   };
+  const updatePickupTimeMinimum = () => {
+    const earliestTime = new Date(Math.ceil((Date.now() + 20 * 60_000) / 60_000) * 60_000);
+    const minimum = `${String(earliestTime.getHours()).padStart(2, "0")}:${String(earliestTime.getMinutes()).padStart(2, "0")}`;
+    pickupTimeInput.min = minimum;
+    pickupTimeInput.setCustomValidity(
+      pickupTimeInput.value && pickupTimeInput.value < minimum
+        ? "Choose a pickup time at least 20 minutes from now."
+        : ""
+    );
+  };
 
   const showCheckoutDialog = () => {
-    if (!checkoutConfirmation.hidden) {
-      checkoutConfirmation.hidden = true;
-      checkoutForm.hidden = false;
-      orderNameInput.value = "";
-      orderPhoneInput.value = "";
-      fulfillmentSelect.value = "";
-      orderMessageInput.value = "";
-      checkoutConfirmationNote.hidden = true;
-      validateOrderName();
-      validateOrderPhone();
-    }
-
+    updatePickupTimeMinimum();
+    orderSubmitError.hidden = true;
     checkoutOrderItems.replaceChildren();
 
     for (const item of cart.values()) {
@@ -393,22 +433,40 @@ const isValidPhoneNumber = (value) => {
     checkoutDialog.showModal();
   };
 
-  const confirmOrder = (event) => {
+  const prepareOrderSubmission = () => {
+    const items = Array.from(
+      cart.values(),
+      (item) => `${item.quantity} × ${item.name} at ${formatMoney(item.priceCents)} each = ${formatMoney(item.priceCents * item.quantity)}`
+    );
+    orderDetailsInput.value = [`Pickup time: ${pickupTimeInput.value}`, ...items].join("\n");
+    orderSubtotalInput.value = cartSubtotal.textContent;
+    orderTaxInput.value = cartTax.textContent;
+    orderTipInput.value = cartTipTotal.textContent;
+    orderTotalInput.value = cartTotal.textContent;
+  };
+  const submitOrder = async (event) => {
     event.preventDefault();
-    const name = orderNameInput.value.trim();
-    const fulfillment = fulfillmentSelect.selectedOptions[0].textContent.toLowerCase();
-    const message = orderMessageInput.value.trim();
-    checkoutConfirmationMessage.textContent =
-      `Thanks, ${name}. Your ${fulfillment} order is confirmed for this demo. No order was sent to the cafe.`;
-    checkoutConfirmationNote.textContent = message ? `Your message: ${message}` : "";
-    checkoutConfirmationNote.hidden = !message;
-    checkoutForm.hidden = true;
-    checkoutConfirmation.hidden = false;
+    prepareOrderSubmission();
+    orderSubmitError.hidden = true;
+    placeOrderButton.disabled = true;
+    try {
+      await submitForm(checkoutForm);
+      checkoutForm.hidden = true;
+      checkoutConfirmation.hidden = false;
+      cart.clear();
+      renderCart();
+    } catch (error) {
+      orderSubmitError.textContent = error instanceof Error ? error.message : "The order request could not be submitted. Please try again.";
+      orderSubmitError.hidden = false;
+      updateTotals();
+    }
   };
 
   orderNameInput.addEventListener("input", validateOrderName);
   orderPhoneInput.addEventListener("input", validateOrderPhone);
-  checkoutForm.addEventListener("submit", confirmOrder);
+  pickupTimeInput.addEventListener("input", updatePickupTimeMinimum);
+  placeOrderButton.addEventListener("click", updatePickupTimeMinimum);
+  checkoutForm.addEventListener("submit", submitOrder);
   checkoutBackButton.addEventListener("click", () => checkoutDialog.close());
   checkoutDoneButton.addEventListener("click", () => checkoutDialog.close());
   checkoutButton.addEventListener("click", showCheckoutDialog);

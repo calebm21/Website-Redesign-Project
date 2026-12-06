@@ -7,7 +7,7 @@
     <title>Contact Us | Island Style Cafe</title>
     <link rel="stylesheet" href="style.css">
   </head>
-  
+
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -25,7 +25,11 @@
     <main id="main-content">
       <section class="page-content contact-section">
         <h1>Contact Us</h1>
-        <form id="contact-form" method="post">
+        <form id="contact-form" name="contact" method="POST" action="/contact.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden>
+            <label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
           <div class="contact-form-input">
             <label for="name">Name<span class="required-marker">*</span></label>
             <input id="name" type="text" name="name" maxlength="100" required>
@@ -67,15 +71,23 @@
             <label for="message">Message (max 1,000 characters)<span class="required-marker">*</span></label>
             <textarea id="message" rows="10" name="message" maxlength="1000" required></textarea>
           </div>
+          <p class="form-submission-note">
+            This project form is not sent directly to the cafe.
+          </p>
           <div class="contact-form-input">
             <button class="button" type="submit">Submit</button>
           </div>
         </form>
-        <p id="contact-form-status" class="contact-form-status" role="status" hidden>
-          This project form is not connected yet. To reach the cafe, call
-          <a href="tel:+16194564577">(619) 456-4577</a>.
-        </p>
+        <p id="contact-form-status" class="contact-form-status" role="alert" hidden></p>
       </section>
+
+      <dialog id="contact-success-dialog" class="submission-dialog" aria-labelledby="contact-success-heading">
+        <div class="submission-dialog-content">
+          <h2 id="contact-success-heading">Message submitted</h2>
+          <p>Your message has been received.</p>
+          <button id="contact-success-close" class="button" type="button">Close</button>
+        </div>
+      </dialog>
 
       <section class="page-content content-section-map">
         <div class="about-us-map-header">
@@ -96,7 +108,7 @@
             <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Island+Style+Cafe%2C+9828+Magnolia+Ave%2C+Santee%2C+CA+92071">Get Directions</a>
           </div>
           <div class="map">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3351.606901102331!2d-116.97552288893435!3d32.855658373520704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dbfe69674e77bf%3A0xaace464eabade34!2sIsland%20Style%20Cafe!5e0!3m2!1sen!2sus!4v1795224164039!5m2!1sen!2sus" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3351.606901102331!2d-116.97552288893435!3d32.855658373520704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dbfe69674e77bf%3A0xaace464eabade34!2sIsland%20Style%20Cafe!5e0!3m2!1sen!2sus!4v1795224164039!5m2!1sen!2sus" title="Map showing Island Style Cafe in Santee" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
       </section>

@@ -169,14 +169,23 @@
               <div class="cart-grand-total"><dt>Total</dt><dd id="cart-total">$0.00</dd></div>
             </dl>
             <button class="checkout-button" type="button" disabled>Proceed to checkout</button>
-            <p class="checkout-note">Checkout preview only; this won’t place an order.</p>
+            <p class="checkout-note">Order requests are for this project only; they are not sent to the cafe or processed as real orders.</p>
             <p id="cart-status" class="cart-status" aria-live="polite" aria-atomic="true"></p>
           </aside>
           <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-dialog-heading">
             <div class="checkout-dialog-content">
               <h2 id="checkout-dialog-heading">Review your order</h2>
-              <p class="checkout-preview-note">Preview only; this won’t send an order to the cafe.</p>
-              <form id="checkout-form" class="checkout-form">
+              <p class="checkout-preview-note">Submitting sends this order request for the project; it does not place a real order with the cafe.</p>
+              <form id="checkout-form" class="checkout-form" name="order" method="POST" action="/menu.html" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="order">
+                <input id="order-details" type="hidden" name="orderDetails">
+                <input id="order-subtotal" type="hidden" name="subtotal">
+                <input id="order-tax" type="hidden" name="tax">
+                <input id="order-tip" type="hidden" name="tip">
+                <input id="order-total" type="hidden" name="total">
+                <p hidden>
+                  <label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                </p>
                 <ul id="checkout-order-items" class="checkout-order-items"></ul>
                 <div class="checkout-form-input">
                   <label for="tip-percent">Tip</label>
@@ -208,6 +217,10 @@
                     <option value="delivery" disabled>Delivery (not available yet)</option>
                   </select>
                 </div>
+                <div class="checkout-form-input">
+                  <label for="pickup-time">Pickup time (at least 20 minutes from now)<span class="required-marker">*</span></label>
+                  <input id="pickup-time" name="pickupTime" type="time" required>
+                </div>
                 <div class="checkout-form-fields">
                   <div class="checkout-form-input">
                     <label for="order-name">Name<span class="required-marker">*</span></label>
@@ -222,15 +235,16 @@
                   <label for="order-message">Optional message (max 500 characters)</label>
                   <textarea id="order-message" name="message" rows="3" maxlength="500"></textarea>
                 </div>
+                <p id="order-submit-error" class="contact-form-status" role="alert" hidden></p>
                 <div class="checkout-dialog-actions">
                   <button id="checkout-back" class="checkout-back-button" type="button">Back</button>
-                  <button id="place-order-button" class="button" type="submit">Place order</button>
+                  <button id="place-order-button" class="button" type="submit">Submit order</button>
                 </div>
               </form>
               <div id="checkout-confirmation" class="checkout-confirmation" role="status" hidden>
-                <p id="checkout-confirmation-message"></p>
-                <p id="checkout-confirmation-note" hidden></p>
-                <button id="checkout-done" class="button" type="button">Done</button>
+                <h2>Order request submitted</h2>
+                <p>Your request was received. It is not a confirmed order and has not been sent to the cafe.</p>
+                <button id="checkout-done" class="button" type="button">Close</button>
               </div>
             </div>
           </dialog>
