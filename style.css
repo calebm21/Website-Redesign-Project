@@ -5,24 +5,24 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --color-background: #fff4e5;
-  --color-surface: #fffaf0;
-  --color-surface-warm: #f8e3cc;
-  --color-surface-tropical: #e2eee5;
-  --color-text: #382d3a;
-  --color-muted: #665456;
-  --color-accent: #b84d3f;
-  --color-accent-dark: #743d4b;
-  --color-button: #b84a3f;
-  --color-button-hover: #773747;
-  --color-ocean: #24767b;
-  --color-ocean-dark: #15535c;
-  --color-gold: #f2bd59;
-  --color-border: #e4c59b;
-  --color-focus: #a9433b;
-  --color-danger: #a53b36;
-  --color-disabled: #756c6b;
-  --color-sunset: linear-gradient(125deg, #f3c35f 0%, #ef956c 56%, #d96f60 100%);
+  --color-background: #f7f3ed;
+  --color-surface: #efe0cc;
+  --color-surface-warm: #f8e6e9;
+  --color-surface-tropical: #e3f0f3;
+  --color-text: #332d35;
+  --color-muted: #554d58;
+  --color-accent: #a63c69;
+  --color-accent-dark: #783351;
+  --color-button: #ae3e6c;
+  --color-button-hover: #823151;
+  --color-ocean: #356f88;
+  --color-ocean-dark: #23485f;
+  --color-gold: #e7b64f;
+  --color-border: #ddc8d0;
+  --color-focus: #8f385a;
+  --color-danger: #a33b4b;
+  --color-disabled: #736b70;
+  --color-sunset: linear-gradient(125deg, #f1d27b 0%, #efc3d0 56%, #c5dfe6 100%);
   color: var(--color-text);
   background: var(--color-background);
 }
@@ -1313,17 +1313,34 @@ body[data-theme="dark"] .tab.active {
   line-height: 1.6;
 }
 
+.hero-note {
+  max-width: 720px;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--yellow);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.hero-note a {
+  color: #ffe7c2;
+  text-underline-offset: 0.15em;
+}
+
 /* Fade in when the page opens */
 .hero .eyebrow,
 .hero h1,
 .hero-text,
+.hero-note,
 .hero-buttons {
   animation: fadeUp 0.7s ease both;
 }
 
 .hero h1 { animation-delay: 0.1s; }
 .hero-text { animation-delay: 0.2s; }
-.hero-buttons { animation-delay: 0.3s; }
+.hero-note { animation-delay: 0.25s; }
+.hero-buttons { animation-delay: 0.35s; }
 
 @keyframes fadeUp {
   from {
