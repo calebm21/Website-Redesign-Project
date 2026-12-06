@@ -57,6 +57,21 @@
 })();
 
 (() => {
+  const contactForm = document.querySelector("#contact-form");
+  if (!contactForm) return;
+
+  const status = document.querySelector("#contact-form-status");
+  if (!status) {
+    throw new Error("The contact form status message is missing.");
+  }
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    status.hidden = false;
+  });
+})();
+
+(() => {
   const menuTable = document.querySelector(".menu-table");
   if (!menuTable) return;
 

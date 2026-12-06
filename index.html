@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Overview page: Kenta -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -60,7 +59,7 @@
             <li>Five pages with a navigation bar for quick access.</li>
             <li>An online menu with item search and a cart that calculates the price.</li>
             <li>An interactive map to help visitors find the cafe.</li>
-            <li>A contact page with a form for reaching the business.</li>
+            <li>A contact page with a form layout, direct phone contact, and business hours.</li>
             <li>A responsive, user-friendly design for different screen sizes.</li>
             <li>Light and dark mode options.</li>
           </ul>
@@ -102,8 +101,21 @@
       </div>
     </main>
 
-    <footer class="site-footer">
-      <p>This page is an academic project for the MIS 481 course at SDSU</p>
+    <footer class="site-footer home-footer">
+      <section class="footer-details" aria-labelledby="footer-address-heading">
+        <h2 id="footer-address-heading">Address</h2>
+        <address>9828 Magnolia Avenue<br>Santee, CA 92071</address>
+        <a href="tel:+16194564577">(619) 456-4577</a>
+      </section>
+      <section class="footer-details" aria-labelledby="footer-hours-heading">
+        <h2 id="footer-hours-heading">Hours of Operation</h2>
+        <p>Tuesday–Saturday · 11 am–7:30 pm<br>Sunday · 11 am–5 pm<br>Monday · Closed</p>
+      </section>
+      <a class="footer-brand" href="home.html">
+        <img src="assets/island-style-cafe-store-image.png" alt="">
+        <span>Island Style Cafe</span>
+      </a>
+      <p class="footer-disclaimer">This page is an academic project for the MIS 481 course at SDSU</p>
     </footer>
 
     <script src="java.js" defer></script>

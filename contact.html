@@ -25,7 +25,7 @@
     <main id="main-content">
       <section class="page-content contact-section">
         <h1>Contact Us</h1>
-        <form id="contact-form">
+        <form id="contact-form" method="post">
           <div class="contact-form-input">
             <label for="name">Name<span class="required-marker">*</span></label>
             <input id="name" type="text" name="name" required>
@@ -46,6 +46,10 @@
             <button class="button" type="submit">Submit</button>
           </div>
         </form>
+        <p id="contact-form-status" class="contact-form-status" role="status" hidden>
+          This project form is not connected yet. To reach the cafe, call
+          <a href="tel:+16194564577">(619) 456-4577</a>.
+        </p>
       </section>
 
         <section class="page-content content-section-map">
@@ -60,7 +64,7 @@
                 <a class="phone" href="tel:+16194564577">(619) 456-4577</a>
                 <div class="hours">
                   <strong>Regular Hours</strong>
-                  <p><br>Tuesday–Saturday · 11 am–7:30 pm<br>
+                  <p>Tuesday–Saturday · 11 am–7:30 pm<br>
                   Sunday · 11 am–5 pm<br>
                   Monday · Closed</p>
                 </div>
@@ -72,8 +76,21 @@
             </div>
         </section>
     </main>
-    <footer class="site-footer">
-      <p>This page is an academic project for the MIS 481 course at SDSU</p>
+    <footer class="site-footer home-footer">
+      <section class="footer-details" aria-labelledby="footer-address-heading">
+        <h2 id="footer-address-heading">Address</h2>
+        <address>9828 Magnolia Avenue<br>Santee, CA 92071</address>
+        <a href="tel:+16194564577">(619) 456-4577</a>
+      </section>
+      <section class="footer-details" aria-labelledby="footer-hours-heading">
+        <h2 id="footer-hours-heading">Hours of Operation</h2>
+        <p>Tuesday–Saturday · 11 am–7:30 pm<br>Sunday · 11 am–5 pm<br>Monday · Closed</p>
+      </section>
+      <a class="footer-brand" href="home.html">
+        <img src="assets/island-style-cafe-store-image.png" alt="">
+        <span>Island Style Cafe</span>
+      </a>
+      <p class="footer-disclaimer">This page is an academic project for the MIS 481 course at SDSU</p>
     </footer>
     <script src="java.js" defer></script>
   </body>

@@ -432,6 +432,13 @@ h1 {
   line-height: 1.7;
 }
 
+.home-footer .footer-disclaimer {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
 .home-footer .footer-details address {
   margin-bottom: 0.5rem;
   font-style: normal;
@@ -1150,6 +1157,15 @@ h1 {
   resize: vertical;
 }
 
+.contact-form-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text);
+  background: var(--color-surface);
+  line-height: 1.6;
+}
+
 .contact-form-input {
   display: flex;
   flex-direction: column;
@@ -1157,7 +1173,7 @@ h1 {
 }
 
 .contact-section {
-  max-width: 50vw;
+  max-width: 50rem;
   margin-inline: auto;
   padding: clamp(4rem, 10vw, 8rem) 0;
 }
@@ -1239,8 +1255,6 @@ body[data-theme="dark"] .tab.active {
   color: #fff;
   background: var(--color-ocean-dark);
 }
-
-/* Overview page (Kenta) */
 
 /* ===== Colors ===== */
 :root {
