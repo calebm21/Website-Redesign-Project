@@ -63,11 +63,44 @@ body[data-theme="dark"] {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
   display: flex;
   flex-direction: column;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url("assets/tropical-day.svg") center / cover no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+body[data-theme="dark"]::before {
+  background-image:
+    url("assets/dolphin.svg"),
+    url("assets/dolphin.svg"),
+    url("assets/dolphin.svg"),
+    url("assets/night-waves.svg");
+  background-position: 95% 42%, 45% 44%, 15% 45%, center;
+  background-size:
+    clamp(72px, 10vw, 130px) auto,
+    clamp(64px, 8vw, 110px) auto,
+    clamp(48px, 7vw, 95px) auto,
+    cover;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  body[data-theme="dark"]::before {
+    background-position: 95% 47%, 45% 49%, 15% 50%, center;
+    background-size: 120px auto, 80px auto, 60px auto, cover;
+  }
 }
 
 a {

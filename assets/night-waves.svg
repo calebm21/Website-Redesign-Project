@@ -1,0 +1,28 @@
+<!-- Dark ocean backdrop; CC0 dolphin artwork is layered from assets/dolphin.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#344b68" stop-opacity=".16"/>
+      <stop offset=".7" stop-color="#263b4a" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#122d3b" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="night-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#276977" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#102c3b" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#night-sky)" d="M0 0h1600v1000H0z"/>
+  <path d="M1208 164a57 57 0 1 0 60 84 50 50 0 0 1-60-84z" fill="#ffd082" opacity=".23"/>
+  <g fill="#f7eddf" opacity=".25">
+    <circle cx="193" cy="148" r="3"/><circle cx="362" cy="287" r="2"/><circle cx="538" cy="117" r="3"/>
+    <circle cx="708" cy="228" r="2"/><circle cx="874" cy="101" r="2"/><circle cx="1006" cy="286" r="3"/>
+    <circle cx="1412" cy="179" r="2"/><circle cx="1522" cy="321" r="3"/><circle cx="279" cy="380" r="2"/>
+  </g>
+  <path d="M0 360c147-48 270-11 406-24 173-17 278-59 439-27 181 36 283 58 438 29 123-23 218-14 317 16v640H0z" fill="url(#night-sea)"/>
+  <g fill="none" stroke="#6ca9ad" stroke-linecap="round" opacity=".24">
+    <path d="M-20 420c134-39 232-35 362-3 109 27 198 30 314-2 137-38 240-38 373-2 135 37 237 38 368 3 82-22 157-26 223-9" stroke-width="13"/>
+    <path d="M-35 523c141-34 252-30 373 2 119 31 208 32 327-1 135-38 240-37 373 0 134 37 244 38 374 3 91-25 174-27 233-10" stroke-width="10"/>
+    <path d="M-12 634c132-25 230-18 347 13 113 31 213 31 327-1 136-38 243-37 376 0 140 39 249 36 379 1 80-21 149-22 215-6" stroke-width="8"/>
+    <path d="M256 721c106-20 186-16 282 9m544-21c112-22 193-19 298 7" stroke-width="7"/>
+  </g>
+</svg>
