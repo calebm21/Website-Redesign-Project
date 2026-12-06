@@ -1135,4 +1135,320 @@ body[data-theme="dark"] .menu-page .cart-remove,
 body[data-theme="dark"] .text-link,
 body[data-theme="dark"] .card h3 {
   color: var(--color-accent-dark);
+}/* Overview page (Kenta) */
+
+/* ===== Colors ===== */
+:root {
+  --brown: #63331f;
+  --orange: #c2512e;
+  --dark-orange: #9e3d1f;
+  --yellow: #ffd27a;
+  --white: #fffefa;
+  --gray: #5d5a53;
+  --line: #ded9cf;
+}
+
+/* ===== Fonts ===== */
+.overview {
+  flex: 1;
+  font-family: "Figtree", sans-serif;
+}
+
+.overview h1,
+.overview h2,
+.overview h3 {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+}
+
+/* ===== Top photo ===== */
+.hero {
+  position: relative;
+  padding: 80px 64px 110px;
+  color: white;
+  background-image: linear-gradient(to right, rgba(36, 20, 12, 0.85), rgba(36, 20, 12, 0.6), rgba(36, 20, 12, 0.2)), url("assets/overview-hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Wave shape at the bottom of the photo */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 60px;
+  background-image: url("assets/wave.svg");
+  background-size: 100% 100%;
+}
+
+/* Small label: "MIS 481 · Redesign Project" */
+.hero .eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  color: #ffe7c2;
+  letter-spacing: 0.16em;
+}
+
+.hero h1 {
+  max-width: none;
+  margin-bottom: 14px;
+  font-size: 64px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.yellow {
+  color: var(--yellow);
+}
+
+.hero-text {
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* Fade in when the page opens */
+.hero .eyebrow,
+.hero h1,
+.hero-text,
+.hero-buttons {
+  animation: fadeUp 0.7s ease both;
+}
+
+.hero h1 { animation-delay: 0.1s; }
+.hero-text { animation-delay: 0.2s; }
+.hero-buttons { animation-delay: 0.3s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Buttons ===== */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.overview .button {
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--orange);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(194, 81, 46, 0.4);
+  transition: 0.2s;
+}
+
+.overview .button:hover {
+  background: var(--dark-orange);
+  transform: translateY(-2px);
+}
+
+/* White outline button */
+.overview .button-light {
+  padding: 12px 24px;
+  border: 2px solid white;
+  background: transparent;
+  box-shadow: none;
+}
+
+.overview .button-light:hover {
+  color: var(--brown);
+  background: white;
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 72px 0 24px;
+}
+
+/* Small orange label with a short line before it */
+.section .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--orange);
+}
+
+.section .eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.section h2 {
+  margin-bottom: 28px;
+  font-size: 44px;
+}
+
+/* ===== Before / After ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 8px 22px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  color: var(--gray);
+  background: var(--white);
+  font-family: "Figtree", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+/* The selected button */
+.tab.active {
+  border-color: var(--brown);
+  color: white;
+  background: var(--brown);
+}
+
+.list {
+  max-width: 720px;
+  margin: 0;
+  padding: 4px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  list-style: none;
+  background: var(--white);
+}
+
+.list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+
+/* No line under the last item */
+.list li:last-child {
+  border-bottom: none;
+}
+
+/* ===== Page cards ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding-bottom: 72px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+/* Card moves up a little on hover */
+.card:hover {
+  border-color: var(--orange);
+  box-shadow: 0 12px 24px rgba(60, 35, 20, 0.15);
+  transform: translateY(-4px);
+}
+
+.card-num {
+  color: var(--orange);
+  font-family: "Young Serif", Georgia, serif;
+}
+
+.card h3 {
+  margin: 0;
+  color: var(--brown);
+  font-size: 26px;
+}
+
+.card p {
+  flex: 1;
+  margin: 0;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+.card-arrow {
+  margin-top: 12px;
+  color: var(--orange);
+  font-size: 20px;
+  transition: 0.25s;
+}
+
+/* Arrow moves right on hover */
+.card:hover .card-arrow {
+  transform: translateX(6px);
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 640px) {
+  .hero {
+    padding: 44px 20px 72px;
+  }
+
+  .hero::after {
+    height: 40px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-text {
+    font-size: 17px;
+  }
+
+  .section h2 {
+    font-size: 32px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* No animation if the user turns it off on their computer */
+@media (prefers-reduced-motion: reduce) {
+  .hero .eyebrow,
+  .hero h1,
+  .hero-text,
+  .hero-buttons {
+    animation: none;
+  }
 }
