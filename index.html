@@ -6,8 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="An overview of the Island Style Cafe website redesign project.">
     <title>Overview | Island Style Cafe</title>
-    <!-- Fonts from Google Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap">
     <link rel="stylesheet" href="style.css">
   </head>
 
@@ -46,8 +44,8 @@
           <h2>What we fixed</h2>
 
           <div class="tabs">
-            <button id="before-btn" class="tab" type="button" onclick="showList(1)">Before</button>
-            <button id="after-btn" class="tab" type="button" onclick="showList(2)">After</button>
+            <button id="before-btn" class="tab active" type="button">Before</button>
+            <button id="after-btn" class="tab" type="button">After</button>
           </div>
 
           <ul id="before" class="list">
@@ -56,7 +54,7 @@
             <li>Coupons and promos crowd out the menu and hours.</li>
           </ul>
 
-          <ul id="after" class="list">
+          <ul id="after" class="list" hidden>
             <li>5 simple pages, one menu bar.</li>
             <li>Searchable menu with a cart that adds tax and tip.</li>
             <li>One set of hours, plus a map.</li>
@@ -105,30 +103,5 @@
     </footer>
 
     <script src="java.js" defer></script>
-    <script>
-      // Before / After buttons
-      // num = 1: show the "Before" list
-      // num = 2: show the "After" list
-      function showList(num) {
-        let before = document.getElementById("before");
-        let after = document.getElementById("after");
-        let beforeBtn = document.getElementById("before-btn");
-        let afterBtn = document.getElementById("after-btn");
-
-        if (num == 1) {
-          before.style.display = "block";
-          after.style.display = "none";
-          beforeBtn.className = "tab active";
-          afterBtn.className = "tab";
-        } else {
-          before.style.display = "none";
-          after.style.display = "block";
-          beforeBtn.className = "tab";
-          afterBtn.className = "tab active";
-        }
-      }
-
-      showList(1); // show "Before" first
-    </script>
   </body>
 </html>

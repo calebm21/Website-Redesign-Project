@@ -458,3 +458,26 @@
   customTipAmount.addEventListener("input", updateTotals);
   renderCart();
 })();
+
+(() => {
+  const beforeButton = document.querySelector("#before-btn");
+  const afterButton = document.querySelector("#after-btn");
+  if (!beforeButton && !afterButton) return;
+
+  const beforeList = document.querySelector("#before");
+  const afterList = document.querySelector("#after");
+  if (!beforeButton || !afterButton || !beforeList || !afterList) {
+    throw new Error("The overview comparison controls are incomplete.");
+  }
+
+  const showList = (showBefore) => {
+    beforeList.hidden = !showBefore;
+    afterList.hidden = showBefore;
+    beforeButton.classList.toggle("active", showBefore);
+    afterButton.classList.toggle("active", !showBefore);
+  };
+
+  beforeButton.addEventListener("click", () => showList(true));
+  afterButton.addEventListener("click", () => showList(false));
+  showList(true);
+})();
