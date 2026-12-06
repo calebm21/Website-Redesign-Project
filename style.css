@@ -1065,6 +1065,7 @@ h1 {
 
   .menu-page .cart-panel {
     position: static;
+    order: -1;
   }
 }
 

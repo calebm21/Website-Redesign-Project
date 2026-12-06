@@ -244,7 +244,9 @@
               <div id="checkout-confirmation" class="checkout-confirmation" role="status" hidden>
                 <h2>Order request submitted</h2>
                 <p>Your request was received. It is not a confirmed order and has not been sent to the cafe.</p>
-                <button id="checkout-done" class="button" type="button">Close</button>
+                <form method="dialog">
+                  <button id="checkout-done" class="button" type="submit">Close</button>
+                </form>
               </div>
             </div>
           </dialog>

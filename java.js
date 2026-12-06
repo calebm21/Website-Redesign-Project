@@ -404,10 +404,15 @@ const submitForm = async (form) => {
         ? "Choose a pickup time at least 20 minutes from now."
         : ""
     );
+    return minimum;
   };
 
   const showCheckoutDialog = () => {
-    updatePickupTimeMinimum();
+    const minimumPickupTime = updatePickupTimeMinimum();
+    if (!pickupTimeInput.value || pickupTimeInput.value < minimumPickupTime) {
+      pickupTimeInput.value = minimumPickupTime;
+      updatePickupTimeMinimum();
+    }
     orderSubmitError.hidden = true;
     checkoutOrderItems.replaceChildren();
 
@@ -468,8 +473,18 @@ const submitForm = async (form) => {
   placeOrderButton.addEventListener("click", updatePickupTimeMinimum);
   checkoutForm.addEventListener("submit", submitOrder);
   checkoutBackButton.addEventListener("click", () => checkoutDialog.close());
-  checkoutDoneButton.addEventListener("click", () => checkoutDialog.close());
   checkoutButton.addEventListener("click", showCheckoutDialog);
+  checkoutDialog.addEventListener("close", () => {
+    if (checkoutConfirmation.hidden) return;
+
+    checkoutForm.reset();
+    checkoutForm.hidden = false;
+    checkoutConfirmation.hidden = true;
+    validateOrderName();
+    validateOrderPhone();
+    updatePickupTimeMinimum();
+    updateTotals();
+  });
   validateOrderName();
   validateOrderPhone();
 
