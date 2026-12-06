@@ -16,7 +16,11 @@
     button.textContent = isDark ? "🌙" : "☀️";
     button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
     button.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
-    if (indicator) indicator.textContent = isDark ? "Dark mode" : "Light mode";
+    if (indicator) {
+      indicator.textContent = isDark ? "Dark mode" : "Light mode";
+      indicator.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      indicator.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
   };
 
   applyTheme(initialTheme);
@@ -39,8 +43,9 @@
 
   let indicator = header.querySelector(".theme-mode-indicator");
   if (!indicator) {
-    indicator = document.createElement("span");
+    indicator = document.createElement("button");
     indicator.className = "theme-mode-indicator";
+    indicator.type = "button";
     indicator.setAttribute("aria-live", "polite");
     indicator.setAttribute("aria-atomic", "true");
   }
@@ -49,11 +54,13 @@
   header.append(controls);
   applyTheme(root.dataset.theme);
 
-  button.addEventListener("click", () => {
+  const toggleTheme = () => {
     const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
     localStorage.setItem(storageKey, nextTheme);
     applyTheme(nextTheme);
-  });
+  };
+  button.addEventListener("click", toggleTheme);
+  indicator.addEventListener("click", toggleTheme);
 })();
 
 (() => {
@@ -64,6 +71,62 @@
   if (!status) {
     throw new Error("The contact form status message is missing.");
   }
+
+  const nameInput = contactForm.querySelector("#name");
+  const emailInput = contactForm.querySelector("#email");
+  const phoneInput = contactForm.querySelector("#phone");
+  const messageInput = contactForm.querySelector("#message");
+  const reasonSelect = contactForm.querySelector("#reason");
+  const ratingFieldset = contactForm.querySelector("#review-rating");
+  const ratingInputs = Array.from(contactForm.querySelectorAll('input[name="rating"]'));
+  if (
+    !nameInput ||
+    !emailInput ||
+    !phoneInput ||
+    !messageInput ||
+    !reasonSelect ||
+    !ratingFieldset ||
+    ratingInputs.length !== 5
+  ) {
+    throw new Error("The contact form validation controls are incomplete.");
+  }
+
+  const validateName = () => {
+    nameInput.setCustomValidity(nameInput.value.trim() ? "" : "Enter a name with at least one non-space character.");
+  };
+  const validatePhone = () => {
+    const phone = phoneInput.value.trim();
+    const digitCount = phone.replace(/\D/g, "").length;
+    const hasValidFormat = /^\+?[\d\s().-]+$/.test(phone);
+    const isValid = phone === "" || (hasValidFormat && digitCount >= 7 && digitCount <= 15);
+    phoneInput.setCustomValidity(isValid ? "" : "Enter a valid phone number with 7 to 15 digits, or leave this field blank.");
+  };
+  const validateMessage = () => {
+    messageInput.setCustomValidity(messageInput.value.trim() ? "" : "Enter a message with at least one non-space character.");
+  };
+
+  nameInput.addEventListener("input", validateName);
+  phoneInput.addEventListener("input", validatePhone);
+  messageInput.addEventListener("input", validateMessage);
+  validateName();
+  validatePhone();
+  validateMessage();
+
+  if (emailInput.type !== "email") {
+    throw new Error("The contact form email field must use email validation.");
+  }
+
+  const updateRatingVisibility = () => {
+    const isReview = reasonSelect.value === "review";
+    ratingFieldset.hidden = !isReview;
+    for (const input of ratingInputs) {
+      input.required = isReview;
+      if (!isReview) input.checked = false;
+    }
+  };
+
+  reasonSelect.addEventListener("change", updateRatingVisibility);
+  updateRatingVisibility();
 
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();

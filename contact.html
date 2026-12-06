@@ -39,6 +39,31 @@
             <input id="phone" type="tel" name="phone">
           </div>
           <div class="contact-form-input">
+            <label for="reason">Reason<span class="required-marker">*</span></label>
+            <select id="reason" name="reason" required>
+              <option value="" selected disabled>Select a reason</option>
+              <option value="general-questions">General questions</option>
+              <option value="review">Review</option>
+              <option value="career-employment">Career/Employment</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <fieldset id="review-rating" class="contact-form-input star-rating-fieldset" hidden>
+            <legend>Rating<span class="required-marker">*</span></legend>
+            <div class="star-rating">
+              <input id="rating-5" type="radio" name="rating" value="5" aria-label="5 stars">
+              <label for="rating-5">★</label>
+              <input id="rating-4" type="radio" name="rating" value="4" aria-label="4 stars">
+              <label for="rating-4">★</label>
+              <input id="rating-3" type="radio" name="rating" value="3" aria-label="3 stars">
+              <label for="rating-3">★</label>
+              <input id="rating-2" type="radio" name="rating" value="2" aria-label="2 stars">
+              <label for="rating-2">★</label>
+              <input id="rating-1" type="radio" name="rating" value="1" aria-label="1 star">
+              <label for="rating-1">★</label>
+            </div>
+          </fieldset>
+          <div class="contact-form-input">
             <label for="message">Message<span class="required-marker">*</span></label>
             <textarea id="message" rows="10" name="message" required></textarea>
           </div>
