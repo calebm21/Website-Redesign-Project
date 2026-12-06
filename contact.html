@@ -28,15 +28,15 @@
         <form id="contact-form" method="post">
           <div class="contact-form-input">
             <label for="name">Name<span class="required-marker">*</span></label>
-            <input id="name" type="text" name="name" required>
+            <input id="name" type="text" name="name" maxlength="100" required>
           </div>
           <div class="contact-form-input">
             <label for="email">Email<span class="required-marker">*</span></label>
-            <input id="email" type="email" name="email" required>
+            <input id="email" type="email" name="email" maxlength="254" required>
           </div>
           <div class="contact-form-input">
             <label for="phone">Phone Number</label>
-            <input id="phone" type="tel" name="phone">
+            <input id="phone" type="tel" name="phone" maxlength="25">
           </div>
           <div class="contact-form-input">
             <label for="reason">Reason<span class="required-marker">*</span></label>
@@ -64,8 +64,8 @@
             </div>
           </fieldset>
           <div class="contact-form-input">
-            <label for="message">Message<span class="required-marker">*</span></label>
-            <textarea id="message" rows="10" name="message" required></textarea>
+            <label for="message">Message (max 1,000 characters)<span class="required-marker">*</span></label>
+            <textarea id="message" rows="10" name="message" maxlength="1000" required></textarea>
           </div>
           <div class="contact-form-input">
             <button class="button" type="submit">Submit</button>

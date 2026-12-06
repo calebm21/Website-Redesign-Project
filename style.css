@@ -660,7 +660,10 @@ h1 {
 
 .menu-page .menu-search input,
 .menu-page .cart-panel select,
-.menu-page .cart-panel input {
+.menu-page .cart-panel input,
+.menu-page .checkout-form select,
+.menu-page .checkout-form input,
+.menu-page .checkout-form textarea {
   min-height: 2.6rem;
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--color-border);
@@ -673,9 +676,13 @@ h1 {
 .menu-page .menu-search input:focus-visible,
 .menu-page .cart-panel select:focus-visible,
 .menu-page .cart-panel input:focus-visible,
+.menu-page .checkout-form select:focus-visible,
+.menu-page .checkout-form input:focus-visible,
+.menu-page .checkout-form textarea:focus-visible,
 .menu-page .menu-add-button:focus-visible,
 .menu-page .cart-remove:focus-visible,
-.menu-page .checkout-button:focus-visible {
+.menu-page .checkout-button:focus-visible,
+.menu-page .checkout-dialog button:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -706,6 +713,12 @@ h1 {
   display: grid;
   gap: 0.5rem;
   margin-top: 0.4rem;
+}
+
+.menu-page .mix-plate-surcharge {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
 }
 
 .menu-page .mix-plate-extra[hidden] {
@@ -826,13 +839,6 @@ h1 {
   background: var(--color-surface-warm);
 }
 
-.menu-page .cart-tip {
-  display: grid;
-  gap: 0.4rem;
-  margin-top: 1rem;
-  font-weight: 700;
-}
-
 .menu-page .custom-tip {
   display: grid;
   gap: 0.4rem;
@@ -885,6 +891,130 @@ h1 {
 .menu-page .checkout-note {
   margin: 0.6rem 0 0;
   text-align: center;
+}
+
+.menu-page .checkout-dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 25%);
+}
+
+.menu-page .checkout-dialog::backdrop {
+  background: rgb(25 35 45 / 65%);
+}
+
+.checkout-dialog-content {
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.checkout-dialog h2 {
+  margin-bottom: 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.checkout-order-items {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkout-order-items li > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.checkout-item-name {
+  font-weight: 700;
+}
+
+.checkout-item-quantity {
+  font-size: 0.9rem;
+}
+
+.checkout-order-items li > strong {
+  white-space: nowrap;
+}
+
+.checkout-dialog-totals {
+  margin-top: 1.25rem;
+}
+
+.checkout-preview-note,
+.checkout-item-quantity {
+  color: var(--color-muted);
+}
+
+.checkout-preview-note {
+  margin-bottom: 1.25rem;
+}
+
+.checkout-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.checkout-form[hidden],
+.checkout-confirmation[hidden] {
+  display: none;
+}
+
+.checkout-form-input {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.checkout-form-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.checkout-dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.checkout-back-button {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.3rem;
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout-back-button:hover {
+  background: var(--color-surface-warm);
+}
+
+.checkout-dialog .button:disabled {
+  background: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+.checkout-confirmation p {
+  line-height: 1.6;
 }
 
 .menu-page .cart-status {
@@ -1311,6 +1441,9 @@ body[data-theme="dark"] .menu-page .cart-panel,
 body[data-theme="dark"] .menu-page .menu-price-choice,
 body[data-theme="dark"] .menu-page .cart-panel select,
 body[data-theme="dark"] .menu-page .cart-panel input,
+body[data-theme="dark"] .menu-page .checkout-form select,
+body[data-theme="dark"] .menu-page .checkout-form input,
+body[data-theme="dark"] .menu-page .checkout-form textarea,
 body[data-theme="dark"] .tab,
 body[data-theme="dark"] .list,
 body[data-theme="dark"] .card,
@@ -1350,6 +1483,9 @@ body[data-theme="dark"] .menu-page .menu-search input,
 body[data-theme="dark"] .menu-page .cart-panel select,
 body[data-theme="dark"] .menu-page .cart-panel input,
 body[data-theme="dark"] .menu-page .menu-price-choice,
+body[data-theme="dark"] .menu-page .checkout-form select,
+body[data-theme="dark"] .menu-page .checkout-form input,
+body[data-theme="dark"] .menu-page .checkout-form textarea,
 body[data-theme="dark"] #contact-form input,
 body[data-theme="dark"] #contact-form select,
 body[data-theme="dark"] #contact-form textarea {

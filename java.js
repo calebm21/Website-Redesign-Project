@@ -1,3 +1,9 @@
+const isValidPhoneNumber = (value) => {
+  const phone = value.trim();
+  const digitCount = phone.replace(/\D/g, "").length;
+  return /^\+?[\d\s().-]+$/.test(phone) && digitCount >= 7 && digitCount <= 15;
+};
+
 (function () {
   const storageKey = "island-style-cafe-theme";
   const root = document.body;
@@ -96,9 +102,7 @@
   };
   const validatePhone = () => {
     const phone = phoneInput.value.trim();
-    const digitCount = phone.replace(/\D/g, "").length;
-    const hasValidFormat = /^\+?[\d\s().-]+$/.test(phone);
-    const isValid = phone === "" || (hasValidFormat && digitCount >= 7 && digitCount <= 15);
+    const isValid = phone === "" || isValidPhoneNumber(phone);
     phoneInput.setCustomValidity(isValid ? "" : "Enter a valid phone number with 7 to 15 digits, or leave this field blank.");
   };
   const validateMessage = () => {
@@ -147,8 +151,62 @@
   const customTipAmount = document.querySelector("#custom-tip-amount");
   const customTipError = document.querySelector("#custom-tip-error");
   const cartStatus = document.querySelector("#cart-status");
+  const checkoutButton = document.querySelector(".checkout-button");
+  const checkoutDialog = document.querySelector("#checkout-dialog");
+  const checkoutOrderItems = document.querySelector("#checkout-order-items");
+  const cartSubtotal = document.querySelector("#cart-subtotal");
+  const cartTax = document.querySelector("#cart-tax");
+  const cartTipTotal = document.querySelector("#cart-tip-total");
+  const cartTotal = document.querySelector("#cart-total");
+  const checkoutSubtotal = document.querySelector("#checkout-subtotal");
+  const checkoutTax = document.querySelector("#checkout-tax");
+  const checkoutTip = document.querySelector("#checkout-tip");
+  const checkoutTotal = document.querySelector("#checkout-total");
+  const checkoutForm = document.querySelector("#checkout-form");
+  const checkoutConfirmation = document.querySelector("#checkout-confirmation");
+  const checkoutConfirmationMessage = document.querySelector("#checkout-confirmation-message");
+  const checkoutConfirmationNote = document.querySelector("#checkout-confirmation-note");
+  const checkoutBackButton = document.querySelector("#checkout-back");
+  const checkoutDoneButton = document.querySelector("#checkout-done");
+  const placeOrderButton = document.querySelector("#place-order-button");
+  const orderNameInput = document.querySelector("#order-name");
+  const orderPhoneInput = document.querySelector("#order-phone");
+  const orderMessageInput = document.querySelector("#order-message");
+  const fulfillmentSelect = document.querySelector("#order-fulfillment");
 
-  if (!searchInput || !noSearchResults || !cartItems || !cartEmpty || !tipSelect || !customTipContainer || !customTipAmount || !customTipError || !cartStatus) {
+  if (
+    !searchInput ||
+    !noSearchResults ||
+    !cartItems ||
+    !cartEmpty ||
+    !tipSelect ||
+    !customTipContainer ||
+    !customTipAmount ||
+    !customTipError ||
+    !cartStatus ||
+    !checkoutButton ||
+    !checkoutDialog ||
+    !checkoutOrderItems ||
+    !cartSubtotal ||
+    !cartTax ||
+    !cartTipTotal ||
+    !cartTotal ||
+    !checkoutSubtotal ||
+    !checkoutTax ||
+    !checkoutTip ||
+    !checkoutTotal ||
+    !checkoutForm ||
+    !checkoutConfirmation ||
+    !checkoutConfirmationMessage ||
+    !checkoutConfirmationNote ||
+    !checkoutBackButton ||
+    !checkoutDoneButton ||
+    !placeOrderButton ||
+    !orderNameInput ||
+    !orderPhoneInput ||
+    !orderMessageInput ||
+    !fulfillmentSelect
+  ) {
     throw new Error("The menu cart interface is incomplete.");
   }
 
@@ -157,8 +215,19 @@
     style: "currency",
     currency: "USD"
   });
+  const mixPlateSurchargeCents = 275;
 
   const formatMoney = (cents) => money.format(cents / 100);
+  const calculateSubtotalCents = (updatedItem, updatedQuantity) =>
+    Array.from(cart.values()).reduce(
+      (subtotal, item) => subtotal + item.priceCents * (item === updatedItem ? updatedQuantity : item.quantity),
+      0
+    );
+  const canSetCartQuantity = (item, quantity) =>
+    Number.isSafeInteger(quantity) &&
+    quantity >= 1 &&
+    Number.isSafeInteger(item.priceCents * quantity) &&
+    Number.isSafeInteger(calculateSubtotalCents(item, quantity));
 
   const parseMenuOptions = (row, itemName, pricesInCents) => {
     const priceOptionLabels = row.dataset.priceOptions?.split("|") || [];
@@ -245,30 +314,106 @@
   };
 
   const updateTotals = () => {
-    const subtotalCents = Array.from(cart.values()).reduce(
-      (total, item) => total + item.priceCents * item.quantity,
-      0
-    );
+    const subtotalCents = calculateSubtotalCents();
     const taxCents = Math.round(subtotalCents * 0.0775);
+    checkoutButton.disabled = cart.size === 0;
+    cartSubtotal.textContent = formatMoney(subtotalCents);
+    cartTax.textContent = formatMoney(taxCents);
+    checkoutSubtotal.textContent = cartSubtotal.textContent;
+    checkoutTax.textContent = cartTax.textContent;
     let tipCents;
     if (tipSelect.value === "custom") {
       const enteredAmount = customTipAmount.value.trim() === "" ? 0 : customTipAmount.valueAsNumber;
       tipCents = Math.round(enteredAmount * 100);
-      if (!customTipAmount.validity.valid || !Number.isSafeInteger(tipCents) || tipCents < 0) {
-        customTipError.hidden = false;
+      const isTipValid = customTipAmount.validity.valid && Number.isSafeInteger(tipCents) && tipCents >= 0;
+      customTipError.hidden = isTipValid;
+      if (!isTipValid) {
+        cartTipTotal.textContent = "—";
+        cartTotal.textContent = "—";
+        checkoutTip.textContent = "—";
+        checkoutTotal.textContent = "—";
+        placeOrderButton.disabled = true;
         return;
       }
-      customTipError.hidden = true;
     } else {
       customTipError.hidden = true;
       tipCents = Math.round(subtotalCents * Number(tipSelect.value) / 100);
     }
 
-    document.querySelector("#cart-subtotal").textContent = formatMoney(subtotalCents);
-    document.querySelector("#cart-tax").textContent = formatMoney(taxCents);
-    document.querySelector("#cart-tip-total").textContent = formatMoney(tipCents);
-    document.querySelector("#cart-total").textContent = formatMoney(subtotalCents + taxCents + tipCents);
+    cartTipTotal.textContent = formatMoney(tipCents);
+    cartTotal.textContent = formatMoney(subtotalCents + taxCents + tipCents);
+    checkoutTip.textContent = cartTipTotal.textContent;
+    checkoutTotal.textContent = cartTotal.textContent;
+    placeOrderButton.disabled = cart.size === 0;
   };
+
+  const validateOrderName = () => {
+    orderNameInput.setCustomValidity(orderNameInput.value.trim() ? "" : "Enter a name with at least one non-space character.");
+  };
+  const validateOrderPhone = () => {
+    orderPhoneInput.setCustomValidity(
+      isValidPhoneNumber(orderPhoneInput.value) ? "" : "Enter a valid phone number with 7 to 15 digits."
+    );
+  };
+
+  const showCheckoutDialog = () => {
+    if (!checkoutConfirmation.hidden) {
+      checkoutConfirmation.hidden = true;
+      checkoutForm.hidden = false;
+      orderNameInput.value = "";
+      orderPhoneInput.value = "";
+      fulfillmentSelect.value = "";
+      orderMessageInput.value = "";
+      checkoutConfirmationNote.hidden = true;
+      validateOrderName();
+      validateOrderPhone();
+    }
+
+    checkoutOrderItems.replaceChildren();
+
+    for (const item of cart.values()) {
+      const listItem = document.createElement("li");
+      const details = document.createElement("div");
+      const name = document.createElement("span");
+      name.className = "checkout-item-name";
+      name.textContent = item.name;
+
+      const quantity = document.createElement("span");
+      quantity.className = "checkout-item-quantity";
+      quantity.textContent = `${item.quantity} × ${formatMoney(item.priceCents)} each`;
+
+      const lineTotal = document.createElement("strong");
+      lineTotal.textContent = formatMoney(item.priceCents * item.quantity);
+
+      details.append(name, quantity);
+      listItem.append(details, lineTotal);
+      checkoutOrderItems.append(listItem);
+    }
+
+    checkoutDialog.showModal();
+  };
+
+  const confirmOrder = (event) => {
+    event.preventDefault();
+    const name = orderNameInput.value.trim();
+    const fulfillment = fulfillmentSelect.selectedOptions[0].textContent.toLowerCase();
+    const message = orderMessageInput.value.trim();
+    checkoutConfirmationMessage.textContent =
+      `Thanks, ${name}. Your ${fulfillment} order is confirmed for this demo. No order was sent to the cafe.`;
+    checkoutConfirmationNote.textContent = message ? `Your message: ${message}` : "";
+    checkoutConfirmationNote.hidden = !message;
+    checkoutForm.hidden = true;
+    checkoutConfirmation.hidden = false;
+  };
+
+  orderNameInput.addEventListener("input", validateOrderName);
+  orderPhoneInput.addEventListener("input", validateOrderPhone);
+  checkoutForm.addEventListener("submit", confirmOrder);
+  checkoutBackButton.addEventListener("click", () => checkoutDialog.close());
+  checkoutDoneButton.addEventListener("click", () => checkoutDialog.close());
+  checkoutButton.addEventListener("click", showCheckoutDialog);
+  validateOrderName();
+  validateOrderPhone();
 
   const renderCart = () => {
     cartItems.replaceChildren();
@@ -302,13 +447,14 @@
       quantity.setAttribute("aria-label", `Quantity of ${item.name}`);
       quantity.addEventListener("change", () => {
         const newQuantity = Number(quantity.value);
-        if (!Number.isInteger(newQuantity) || newQuantity < 1) {
+        if (!canSetCartQuantity(item, newQuantity)) {
           quantity.value = String(item.quantity);
+          cartStatus.textContent = "Enter a valid quantity that keeps the order total within range.";
           return;
         }
 
         item.quantity = newQuantity;
-        lineTotal.textContent = formatMoney(item.priceCents * item.quantity);
+        lineTotal.textContent = formatMoney(item.priceCents * newQuantity);
         updateTotals();
       });
       quantityLabel.append(quantity);
@@ -341,7 +487,12 @@
     const id = `${name}:${priceCents}`;
     const existingItem = cart.get(id);
     if (existingItem) {
-      existingItem.quantity += 1;
+      const newQuantity = existingItem.quantity + 1;
+      if (!canSetCartQuantity(existingItem, newQuantity)) {
+        cartStatus.textContent = "This item would exceed the supported order total.";
+        return;
+      }
+      existingItem.quantity = newQuantity;
     } else {
       cart.set(id, { name, priceCents, quantity: 1 });
     }
@@ -372,7 +523,7 @@
     const addControls = document.createElement("div");
     addControls.className = "menu-add-controls";
 
-    let selectionGroups = [];
+    const selectionGroups = [];
     if (pricesInCents.length > 1) {
       selectionGroups.push({
         label: row.dataset.priceOptionLabel || "Choose option",
@@ -390,7 +541,6 @@
     const hasMixPlateOption = row.parentElement.hasAttribute("data-mix-plate");
     let mixPlateSelect;
     let secondEntreeSelect;
-    let mixSurchargeSelect;
     let mixPlateDetails;
     if (hasMixPlateOption) {
       const plateTypeLabel = document.createElement("label");
@@ -442,26 +592,10 @@
       }
       secondEntreeLabel.append(secondEntreeSelect);
 
-      const surchargeLabel = document.createElement("label");
-      surchargeLabel.className = "menu-price-label";
-      surchargeLabel.textContent = "Mix-plate surcharge";
-      mixSurchargeSelect = document.createElement("select");
-      mixSurchargeSelect.className = "menu-price-choice";
-      mixSurchargeSelect.setAttribute("aria-label", `${itemName}: mix-plate surcharge`);
-      const surchargePlaceholder = document.createElement("option");
-      surchargePlaceholder.value = "";
-      surchargePlaceholder.textContent = "Select a surcharge";
-      surchargePlaceholder.disabled = true;
-      surchargePlaceholder.selected = true;
-      mixSurchargeSelect.append(surchargePlaceholder);
-      for (const surchargeCents of [275, 350]) {
-        const option = document.createElement("option");
-        option.value = String(surchargeCents);
-        option.textContent = `Add ${formatMoney(surchargeCents)}`;
-        mixSurchargeSelect.append(option);
-      }
-      surchargeLabel.append(mixSurchargeSelect);
-      mixPlateDetails.append(secondEntreeLabel, surchargeLabel);
+      const surchargeNote = document.createElement("p");
+      surchargeNote.className = "mix-plate-surcharge";
+      surchargeNote.textContent = `Mix-plate surcharge: ${formatMoney(mixPlateSurchargeCents)}`;
+      mixPlateDetails.append(secondEntreeLabel, surchargeNote);
       addControls.append(mixPlateDetails);
     }
 
@@ -475,7 +609,7 @@
       const ingredientChoicesComplete = selectionSelects.every((select) => select.value);
       const mixPlateComplete = !mixPlateSelect || (
         mixPlateSelect.value === "single" ||
-        (mixPlateSelect.value === "mix" && secondEntreeSelect.value && mixSurchargeSelect.value)
+        (mixPlateSelect.value === "mix" && secondEntreeSelect.value)
       );
       addButton.disabled = !ingredientChoicesComplete || !mixPlateComplete;
     };
@@ -489,12 +623,10 @@
         mixPlateDetails.hidden = !isMixPlate;
         if (!isMixPlate) {
           secondEntreeSelect.value = "";
-          mixSurchargeSelect.value = "";
         }
         updateAddButtonState();
       });
       secondEntreeSelect.addEventListener("change", updateAddButtonState);
-      mixSurchargeSelect.addEventListener("change", updateAddButtonState);
     }
 
     addButton.addEventListener("click", () => {
@@ -514,9 +646,10 @@
       );
       const selectedNames = selectedOptions.map((option) => option.dataset.optionLabel);
       if (mixPlateSelect?.value === "mix") {
-        const surchargeCents = Number(mixSurchargeSelect.value);
-        priceCents += surchargeCents;
-        selectedNames.push(`Mix plate with ${secondEntreeSelect.value} (+${formatMoney(surchargeCents)})`);
+        priceCents += mixPlateSurchargeCents;
+        selectedNames.push(
+          `Mix plate with ${secondEntreeSelect.value} (+${formatMoney(mixPlateSurchargeCents)} surcharge)`
+        );
       } else if (mixPlateSelect) {
         selectedNames.push("Single entree");
       }
