@@ -9,12 +9,14 @@
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
     const button = document.querySelector(".theme-toggle");
+    const indicator = document.querySelector(".theme-mode-indicator");
     if (!button) return;
 
     const isDark = theme === "dark";
-    button.textContent = isDark ? "☀️" : "🌙";
+    button.textContent = isDark ? "🌙" : "☀️";
     button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
     button.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+    if (indicator) indicator.textContent = isDark ? "Dark mode" : "Light mode";
   };
 
   applyTheme(initialTheme);
@@ -22,14 +24,29 @@
   const header = document.querySelector(".site-header");
   if (!header) return;
 
+  let controls = header.querySelector(".theme-controls");
+  if (!controls) {
+    controls = document.createElement("div");
+    controls.className = "theme-controls";
+  }
+
   let button = header.querySelector(".theme-toggle");
   if (!button) {
     button = document.createElement("button");
     button.className = "theme-toggle";
     button.type = "button";
-    header.append(button);
   }
 
+  let indicator = header.querySelector(".theme-mode-indicator");
+  if (!indicator) {
+    indicator = document.createElement("span");
+    indicator.className = "theme-mode-indicator";
+    indicator.setAttribute("aria-live", "polite");
+    indicator.setAttribute("aria-atomic", "true");
+  }
+
+  controls.append(button, indicator);
+  header.append(controls);
   applyTheme(root.dataset.theme);
 
   button.addEventListener("click", () => {

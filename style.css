@@ -310,7 +310,7 @@ h1 {
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 0;
   border-radius: 0;
-  background: var(--color-sunset);
+  background: transparent;
   text-align: center;
 }
 
@@ -318,6 +318,15 @@ h1 {
   width: 100%;
   max-width: none;
   margin: 0 auto;
+}
+
+.instagram-intro-bubble {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
+  border: 2px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
 }
 
 .home-page .instagram-section .eyebrow {
@@ -328,15 +337,14 @@ h1 {
   color: var(--color-text);
 }
 
-.home-page .instagram-section-inner > p:not(.eyebrow) {
+.home-page .instagram-intro-bubble > p:not(.eyebrow) {
   max-width: 48rem;
   margin-right: auto;
   margin-left: auto;
   color: var(--color-muted);
 }
 
-.home-page .instagram-section .text-link,
-.home-page .instagram-more-link {
+.home-page .instagram-section .text-link {
   color: var(--color-accent-dark);
 }
 
@@ -377,9 +385,9 @@ h1 {
 .home-instagram-grid li {
   min-width: 0;
   overflow: hidden;
-  border: 2px solid var(--color-surface);
+  border: 0;
   border-radius: 0.75rem;
-  background: var(--color-surface);
+  background: transparent;
 }
 
 .home-instagram-grid a {
@@ -390,14 +398,9 @@ h1 {
 .home-instagram-grid img {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  transition: transform 220ms ease;
-}
-
-.home-instagram-grid a:hover img,
-.home-instagram-grid a:focus-visible img {
-  transform: scale(1.04);
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: transparent;
 }
 
 .home-page .instagram-more-link {
@@ -531,10 +534,17 @@ h1 {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home-instagram-grid img {
-    transition: none;
-  }
+.theme-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+.theme-mode-indicator {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 
 @media (max-width: 640px) {
