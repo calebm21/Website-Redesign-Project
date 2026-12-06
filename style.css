@@ -61,11 +61,17 @@ a:focus-visible {
 }
 
 .site-name {
-  color: var(--color-accent-dark);
-  font-size: 1.2rem;
-  font-weight: 750;
+  display: block;
+  flex: 0 0 auto;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.site-name img {
+  display: block;
+  width: 11rem;
+  max-width: 100%;
+  height: auto;
 }
 
 .site-nav {
