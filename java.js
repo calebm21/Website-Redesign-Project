@@ -97,6 +97,90 @@
 
   const formatMoney = (cents) => money.format(cents / 100);
 
+  const parseMenuOptions = (row, itemName, pricesInCents) => {
+    const priceOptionLabels = row.dataset.priceOptions?.split("|") || [];
+    const choiceGroups = (row.dataset.options || "").split(";").filter(Boolean).map((group) => {
+      const separator = group.indexOf(":");
+      if (separator < 1) {
+        throw new Error(`Invalid ingredient options for menu item: ${itemName}`);
+      }
+
+      return {
+        label: group.slice(0, separator).trim(),
+        choices: group.slice(separator + 1).split("|").map((choice) => choice.trim())
+      };
+    });
+    if (pricesInCents.length > 1 && priceOptionLabels.length !== pricesInCents.length) {
+      throw new Error(`Price options do not match the listed prices for menu item: ${itemName}`);
+    }
+    if (pricesInCents.length === 1 && priceOptionLabels.length > 0) {
+      throw new Error(`Unexpected price options for menu item: ${itemName}`);
+    }
+
+    const rawPriceAdditions = row.dataset.optionPriceAdditions?.split(";") || [];
+    if (rawPriceAdditions.length > 0 && rawPriceAdditions.length !== choiceGroups.length) {
+      throw new Error(`Ingredient option prices do not match the option groups for menu item: ${itemName}`);
+    }
+    const pricedChoiceGroups = choiceGroups.map((group, index) => {
+      const additions = rawPriceAdditions[index]?.split("|").map(Number) || group.choices.map(() => 0);
+      if (additions.length !== group.choices.length || additions.some((amount) => !Number.isFinite(amount) || amount < 0)) {
+        throw new Error(`Ingredient choice prices do not match their choices for menu item: ${itemName}`);
+      }
+
+      return {
+        label: group.label,
+        choices: group.choices.map((label, choiceIndex) => ({
+          label,
+          priceAdditionCents: Math.round(additions[choiceIndex] * 100)
+        }))
+      };
+    });
+
+    return { priceOptionLabels, pricedChoiceGroups };
+  };
+
+  const createSelectionControls = (itemName, selectionGroups, addControls) => {
+    const selectionSelects = [];
+    for (const group of selectionGroups) {
+      const optionLabel = document.createElement("label");
+      optionLabel.className = "menu-price-label";
+      optionLabel.textContent = group.label;
+
+      const selectionSelect = document.createElement("select");
+      selectionSelect.className = "menu-price-choice";
+      selectionSelect.setAttribute("aria-label", `${itemName}: ${group.label}`);
+      selectionSelect.required = true;
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Select an option";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      selectionSelect.append(placeholder);
+
+      group.choices.forEach((choice, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.dataset.optionLabel = choice.label;
+        if (group.isPriceSelection) {
+          option.dataset.priceCents = String(choice.priceCents);
+          option.textContent = `${choice.label} - ${formatMoney(choice.priceCents)}`;
+        } else {
+          option.dataset.priceAdditionCents = String(choice.priceAdditionCents);
+          const addition = choice.priceAdditionCents > 0 ? ` (+${formatMoney(choice.priceAdditionCents)})` : "";
+          option.textContent = `${choice.label}${addition}`;
+        }
+        selectionSelect.append(option);
+      });
+
+      selectionSelects.push(selectionSelect);
+      optionLabel.append(selectionSelect);
+      addControls.append(optionLabel);
+    }
+
+    return selectionSelects;
+  };
+
   const updateTotals = () => {
     const subtotalCents = Array.from(cart.values()).reduce(
       (total, item) => total + item.priceCents * item.quantity,
@@ -218,42 +302,7 @@
     if (pricesInCents.length === 0) {
       throw new Error(`No price found for menu item: ${itemName}`);
     }
-    const priceOptionLabels = row.dataset.priceOptions?.split("|") || [];
-    const choiceGroups = (row.dataset.options || "").split(";").filter(Boolean).map((group) => {
-      const separator = group.indexOf(":");
-      if (separator < 1) {
-        throw new Error(`Invalid ingredient options for menu item: ${itemName}`);
-      }
-
-      return {
-        label: group.slice(0, separator).trim(),
-        choices: group.slice(separator + 1).split("|").map((choice) => choice.trim())
-      };
-    });
-    if (pricesInCents.length > 1 && priceOptionLabels.length !== pricesInCents.length) {
-      throw new Error(`Price options do not match the listed prices for menu item: ${itemName}`);
-    }
-    if (pricesInCents.length === 1 && priceOptionLabels.length > 0) {
-      throw new Error(`Unexpected price options for menu item: ${itemName}`);
-    }
-    const rawPriceAdditions = row.dataset.optionPriceAdditions?.split(";") || [];
-    if (rawPriceAdditions.length > 0 && rawPriceAdditions.length !== choiceGroups.length) {
-      throw new Error(`Ingredient option prices do not match the option groups for menu item: ${itemName}`);
-    }
-    const pricedChoiceGroups = choiceGroups.map((group, index) => {
-      const additions = rawPriceAdditions[index]?.split("|").map(Number) || group.choices.map(() => 0);
-      if (additions.length !== group.choices.length || additions.some((amount) => !Number.isFinite(amount) || amount < 0)) {
-        throw new Error(`Ingredient choice prices do not match their choices for menu item: ${itemName}`);
-      }
-
-      return {
-        label: group.label,
-        choices: group.choices.map((label, choiceIndex) => ({
-          label,
-          priceAdditionCents: Math.round(additions[choiceIndex] * 100)
-        }))
-      };
-    });
+    const { priceOptionLabels, pricedChoiceGroups } = parseMenuOptions(row, itemName, pricesInCents);
 
     row.dataset.searchText = `${itemName} ${ingredientsCell.textContent}`.toLocaleLowerCase();
 
@@ -273,43 +322,7 @@
     }
     selectionGroups.push(...pricedChoiceGroups);
 
-    const selectionSelects = [];
-    for (const group of selectionGroups) {
-      const optionLabel = document.createElement("label");
-      optionLabel.className = "menu-price-label";
-      optionLabel.textContent = group.label;
-
-      const selectionSelect = document.createElement("select");
-      selectionSelect.className = "menu-price-choice";
-      selectionSelect.setAttribute("aria-label", `${itemName}: ${group.label}`);
-      selectionSelect.required = true;
-
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "Select an option";
-      placeholder.disabled = true;
-      placeholder.selected = true;
-      selectionSelect.append(placeholder);
-
-      group.choices.forEach((choice, index) => {
-        const option = document.createElement("option");
-        option.value = String(index);
-        option.dataset.optionLabel = choice.label;
-        if (group.isPriceSelection) {
-          option.dataset.priceCents = String(choice.priceCents);
-          option.textContent = `${choice.label} - ${formatMoney(choice.priceCents)}`;
-        } else {
-          option.dataset.priceAdditionCents = String(choice.priceAdditionCents);
-          const addition = choice.priceAdditionCents > 0 ? ` (+${formatMoney(choice.priceAdditionCents)})` : "";
-          option.textContent = `${choice.label}${addition}`;
-        }
-        selectionSelect.append(option);
-      });
-
-      selectionSelects.push(selectionSelect);
-      optionLabel.append(selectionSelect);
-      addControls.append(optionLabel);
-    }
+    const selectionSelects = createSelectionControls(itemName, selectionGroups, addControls);
 
     const hasMixPlateOption = row.parentElement.hasAttribute("data-mix-plate");
     let mixPlateSelect;
